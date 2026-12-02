@@ -1,0 +1,875 @@
+export type ProductCategory = "Women" | "Men" | "Shoes" | "Accessories";
+export type ProductGender = "Women" | "Men" | "Unisex";
+
+export interface ProductColor {
+  name: string;
+  hex: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  category: ProductCategory;
+  subcategory: string;
+  gender: ProductGender;
+  price: number;
+  oldPrice?: number;
+  rating: number;
+  reviews: number;
+  colors: ProductColor[];
+  sizes: string[];
+  description: string;
+  images: string[];
+  featured: boolean;
+  newArrival: boolean;
+  bestseller: boolean;
+  inStock: boolean;
+  material: string;
+  fit: string;
+  details: string[];
+}
+
+export const PRODUCTS: Product[] = [
+  // ================= WOMEN (6) =================
+  {
+    id: "w-oversized-blazer",
+    name: "Atelier Oversized Wool Blazer",
+    category: "Women",
+    subcategory: "Outerwear",
+    gender: "Women",
+    price: 12999,
+    oldPrice: 15999,
+    rating: 4.9,
+    reviews: 84,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Warm Taupe", hex: "#B7AA98" },
+      { name: "Raw Ivory", hex: "#F7F4EE" },
+    ],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    description:
+      "Architectural tailoring meets fluid drape. Cut with slightly dropped shoulders, horn-finish buttons, and a crisp satin half-lining for effortless movement from studio to evening.",
+    images: [
+      "/images/products/w-oversized-blazer-1.svg",
+      "/images/products/w-oversized-blazer-2.svg",
+      "/images/products/w-oversized-blazer-3.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "72% Italian Virgin Wool, 28% Viscose Silk Lining",
+    fit: "Relaxed, boxy silhouette. Take your normal size for an intentional drape or size down for a sharper frame.",
+    details: [
+      "Single-breasted notch lapel construction",
+      "Hand-finished welt chest pocket and dual flap pockets",
+      "Subtle shoulder padding for architectural posture",
+      "Internal monogrammed pocket tab",
+    ],
+  },
+  {
+    id: "w-satin-evening-dress",
+    name: "Nocturne Bias-Cut Satin Dress",
+    category: "Women",
+    subcategory: "Dresses",
+    gender: "Women",
+    price: 9499,
+    oldPrice: 11499,
+    rating: 4.8,
+    reviews: 62,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Burnished Bronze", hex: "#B08D57" },
+      { name: "Champagne Ivory", hex: "#F7F4EE" },
+    ],
+    sizes: ["XS", "S", "M", "L"],
+    description:
+      "Fluid liquid-luster satin cut on a true 45-degree bias to skim the silhouette without clinging. Features an understated cowl neckline and fine adjustable rouleau straps.",
+    images: [
+      "/images/products/w-satin-evening-dress-1.svg",
+      "/images/products/w-satin-evening-dress-2.svg",
+      "/images/products/w-satin-evening-dress-3.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "100% Heavyweight Mulberry Silk-Blend Satin (22 Momme)",
+    fit: "Bias-cut fluid midi length. Conforms softly to natural lines.",
+    details: [
+      "French seam interior finishing",
+      "Subtle low scoop back with bronze hardware sliders",
+      "Unlined weight for breathable, opulent movement",
+      "Dry clean recommended",
+    ],
+  },
+  {
+    id: "w-linen-coord",
+    name: "Solstice Pure Linen Co-Ord Set",
+    category: "Women",
+    subcategory: "Sets",
+    gender: "Women",
+    price: 8499,
+    rating: 4.7,
+    reviews: 49,
+    colors: [
+      { name: "Raw Ivory", hex: "#F7F4EE" },
+      { name: "Sandstone Taupe", hex: "#B7AA98" },
+    ],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    description:
+      "A two-piece warm-weather uniform pairing a cropped boxy vest with high-waisted pleated trousers. Stone-washed for immediate softness and organic texture.",
+    images: [
+      "/images/products/w-linen-coord-1.svg",
+      "/images/products/w-linen-coord-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "100% European Flax Linen, Enzyme-Washed",
+    fit: "Tailored bodice paired with relaxed wide-leg trouser.",
+    details: [
+      "Includes sculpted vest top and wide trouser",
+      "Concealed side zip closure on trouser",
+      "Breathable cotton voile pocket bags",
+      "Mother-of-pearl button front",
+    ],
+  },
+  {
+    id: "w-structured-shirt",
+    name: "Poplin Architectural Shirt",
+    category: "Women",
+    subcategory: "Shirts",
+    gender: "Women",
+    price: 4999,
+    oldPrice: 5999,
+    rating: 4.8,
+    reviews: 112,
+    colors: [
+      { name: "Crisp White", hex: "#FFFFFF" },
+      { name: "Charcoal Slate", hex: "#2A2927" },
+      { name: "Warm Ivory", hex: "#F7F4EE" },
+    ],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    description:
+      "Crisp high-twist cotton poplin engineered with elongated cuffs, a concealed placket, and a sculptural curved hem that tucks cleanly or layers effortlessly.",
+    images: [
+      "/images/products/w-structured-shirt-1.svg",
+      "/images/products/w-structured-shirt-2.svg",
+      "/images/products/w-structured-shirt-3.svg",
+    ],
+    featured: true,
+    newArrival: false,
+    bestseller: true,
+    inStock: true,
+    material: "100% Compact-Spun Organic Egyptian Cotton Poplin",
+    fit: "Relaxed masculine-inspired cut with structured collar.",
+    details: [
+      "Concealed front button placket",
+      "Double-button architectural barrel cuffs",
+      "Inverted back box pleat for volume",
+      "Reinforced gusset side seams",
+    ],
+  },
+  {
+    id: "w-wide-leg-trousers",
+    name: "Draped Double-Pleat Trousers",
+    category: "Women",
+    subcategory: "Trousers",
+    gender: "Women",
+    price: 6499,
+    rating: 4.9,
+    reviews: 95,
+    colors: [
+      { name: "Charcoal", hex: "#2A2927" },
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Taupe", hex: "#B7AA98" },
+    ],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    description:
+      "High-rise tailored trousers crafted with deep front double pleats that release into a full, floor-grazing wide leg. Engineered for unbroken vertical elongation.",
+    images: [
+      "/images/products/w-wide-leg-trousers-1.svg",
+      "/images/products/w-wide-leg-trousers-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "65% Tencel Lyocell, 30% Recycled Wool, 5% Elastane",
+    fit: "High-waisted, full length wide leg.",
+    details: [
+      "Extended hook-and-bar waistband tab",
+      "Deep side-seam slash pockets",
+      "Crease-resistant fluid twill weave",
+      "2-inch blind hem allowance for tailoring",
+    ],
+  },
+  {
+    id: "w-minimal-top",
+    name: "Sculpted Ribbed Knit Top",
+    category: "Women",
+    subcategory: "Tops",
+    gender: "Women",
+    price: 3499,
+    rating: 4.6,
+    reviews: 73,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Ivory", hex: "#F7F4EE" },
+      { name: "Bronze", hex: "#B08D57" },
+    ],
+    sizes: ["XS", "S", "M", "L"],
+    description:
+      "Fine-gauge merino-modal knit featuring an asymmetric boat-to-square neckline and seamless rib construction that holds its form from morning to midnight.",
+    images: [
+      "/images/products/w-minimal-top-1.svg",
+      "/images/products/w-minimal-top-2.svg",
+    ],
+    featured: false,
+    newArrival: false,
+    bestseller: false,
+    inStock: true,
+    material: "55% Extra-Fine Merino Wool, 45% Tencel Modal",
+    fit: "Second-skin contoured fit with natural stretch.",
+    details: [
+      "16-gauge compact rib knit",
+      "Clean bonded neckline finish",
+      "Breathable thermoregulating yarn",
+      "Cold hand wash flat dry",
+    ],
+  },
+
+  // ================= MEN (6) =================
+  {
+    id: "m-oversized-shirt",
+    name: "Signature Heavyweight Overshirt",
+    category: "Men",
+    subcategory: "Shirts",
+    gender: "Men",
+    price: 5499,
+    oldPrice: 6499,
+    rating: 4.9,
+    reviews: 128,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Warm Taupe", hex: "#B7AA98" },
+      { name: "Ivory", hex: "#F7F4EE" },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Cut from 340gsm brushed cotton twill with dropped shoulders and matte corozo buttons. Designed to function effortlessly as both a standalone shirt and a light jacket.",
+    images: [
+      "/images/products/m-oversized-shirt-1.svg",
+      "/images/products/m-oversized-shirt-2.svg",
+      "/images/products/m-oversized-shirt-3.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "100% 340gsm Brushed Organic Cotton Twill",
+    fit: "Boxy, contemporary oversized fit.",
+    details: [
+      "Twin architectural chest utility pockets",
+      "Custom matte corozo nut buttons",
+      "Flat-felled seams for durability",
+      "Subtle tonal MT BREND hem embroidery",
+    ],
+  },
+  {
+    id: "m-relaxed-trousers",
+    name: "Monolith Pleated Relaxed Trousers",
+    category: "Men",
+    subcategory: "Trousers",
+    gender: "Men",
+    price: 6299,
+    rating: 4.8,
+    reviews: 91,
+    colors: [
+      { name: "Charcoal", hex: "#2A2927" },
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Taupe", hex: "#B7AA98" },
+    ],
+    sizes: ["28", "30", "32", "34", "36"],
+    description:
+      "Precision tailoring balanced with street ease. Features single front pleats, a subtle taper from knee to ankle, and an internal concealed drawstring waist.",
+    images: [
+      "/images/products/m-relaxed-trousers-1.svg",
+      "/images/products/m-relaxed-trousers-2.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "70% Wool-Touch Viscose, 26% Polyamide, 4% Elastane",
+    fit: "Relaxed thigh with clean architectural taper.",
+    details: [
+      "Concealed inner drawcord & belt loops",
+      "Buttoned welt rear pockets",
+      "French fly closure",
+      "Wrinkle-resistant travel weave",
+    ],
+  },
+  {
+    id: "m-premium-hoodie",
+    name: "Apex 480gsm Boxy Hoodie",
+    category: "Men",
+    subcategory: "Knitwear",
+    gender: "Men",
+    price: 5999,
+    oldPrice: 6999,
+    rating: 4.9,
+    reviews: 154,
+    colors: [
+      { name: "Charcoal", hex: "#2A2927" },
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Raw Ivory", hex: "#F7F4EE" },
+    ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    description:
+      "Engineered from custom-milled 480gsm French terry with a double-layered structured hood, zero drawstrings, and ribbed side panels for an uncompromising drape.",
+    images: [
+      "/images/products/m-premium-hoodie-1.svg",
+      "/images/products/m-premium-hoodie-2.svg",
+    ],
+    featured: true,
+    newArrival: false,
+    bestseller: true,
+    inStock: true,
+    material: "100% Combed Ring-Spun Cotton Loopback Terry (480gsm)",
+    fit: "Cropped boxy torso with generous dropped sleeves.",
+    details: [
+      "Double-lined architectural hood without cords",
+      "Heavy 2x2 rib cuffs and waist",
+      "Hidden side-seam kangaroo pockets",
+      "Pre-shrunk garment wash",
+    ],
+  },
+  {
+    id: "m-linen-shirt",
+    name: "Riviera Cuban-Collar Linen Shirt",
+    category: "Men",
+    subcategory: "Shirts",
+    gender: "Men",
+    price: 4499,
+    rating: 4.7,
+    reviews: 66,
+    colors: [
+      { name: "Ivory", hex: "#F7F4EE" },
+      { name: "Taupe", hex: "#B7AA98" },
+      { name: "Obsidian Black", hex: "#111111" },
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Relaxed camp-collar silhouette cut from breathable Belgian flax linen. Lightweight, naturally textured, and finished with a straight hem and side vents.",
+    images: [
+      "/images/products/m-linen-shirt-1.svg",
+      "/images/products/m-linen-shirt-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "100% Belgian Flax Linen (165gsm)",
+    fit: "Easy relaxed drape.",
+    details: [
+      "Open Cuban camp collar",
+      "Smoked mother-of-pearl buttons",
+      "Straight hem with side-seam vents",
+      "Breathable open weave",
+    ],
+  },
+  {
+    id: "m-structured-jacket",
+    name: "Vanguard Cropped Wool Jacket",
+    category: "Men",
+    subcategory: "Outerwear",
+    gender: "Men",
+    price: 14499,
+    oldPrice: 16999,
+    rating: 4.9,
+    reviews: 57,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Charcoal", hex: "#2A2927" },
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Minimalist blouson jacket sculpted from dense double-faced wool blend. Features a concealed brushed-bronze two-way zipper and clean welt pockets.",
+    images: [
+      "/images/products/m-structured-jacket-1.svg",
+      "/images/products/m-structured-jacket-2.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "78% Virgin Wool, 22% Recycled Polyamide; Cupro Lining",
+    fit: "Structured boxy waist-length fit.",
+    details: [
+      "Two-way Riri brushed bronze front zip",
+      "Full breathable cupro interior lining",
+      "Internal passport and phone pockets",
+      "Adjustable button-tab cuffs",
+    ],
+  },
+  {
+    id: "m-essential-polo",
+    name: "Merino Knit Essential Polo",
+    category: "Men",
+    subcategory: "Polos",
+    gender: "Men",
+    price: 4299,
+    rating: 4.7,
+    reviews: 78,
+    colors: [
+      { name: "Charcoal", hex: "#2A2927" },
+      { name: "Ivory", hex: "#F7F4EE" },
+      { name: "Bronze", hex: "#B08D57" },
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    description:
+      "Fine-knit open-placket polo crafted in breathable combed cotton-silk yarn. Elevates everyday dressing with crisp collar structure and zero buttons.",
+    images: [
+      "/images/products/m-essential-polo-1.svg",
+      "/images/products/m-essential-polo-2.svg",
+    ],
+    featured: false,
+    newArrival: false,
+    bestseller: false,
+    inStock: true,
+    material: "80% Long-Staple Cotton, 20% Mulberry Silk",
+    fit: "Tailored modern fit.",
+    details: [
+      "Buttonless Johnny collar neckline",
+      "Fully fashioned saddle shoulders",
+      "Ribbed cuffs and waistband",
+      "Lightweight 14-gauge knit",
+    ],
+  },
+
+  // ================= SHOES (6) =================
+  {
+    id: "s-minimal-sneakers",
+    name: "Kinetix Minimal Leather Sneakers",
+    category: "Shoes",
+    subcategory: "Sneakers",
+    gender: "Unisex",
+    price: 8999,
+    oldPrice: 10499,
+    rating: 4.9,
+    reviews: 194,
+    colors: [
+      { name: "Pure White", hex: "#FFFFFF" },
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Taupe", hex: "#B7AA98" },
+    ],
+    sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+    description:
+      "Hand-lasted low-top court sneakers in full-grain Italian calfskin with a tonal margom cupsole, waxed cotton laces, and gold-foil debossed heel branding.",
+    images: [
+      "/images/products/s-minimal-sneakers-1.svg",
+      "/images/products/s-minimal-sneakers-2.svg",
+      "/images/products/s-minimal-sneakers-3.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "Full-Grain Calfskin Upper, Vegetable-Tanned Leather Lining",
+    fit: "True to size. Half-sizes should size down.",
+    details: [
+      "Sidewall-stitched natural rubber cupsole",
+      "Cushioned Ortholite leather-wrapped footbed",
+      "Includes extra tonal lace set and dust bag",
+      "Minimalist tonal stitch detailing",
+    ],
+  },
+  {
+    id: "s-chelsea-boots",
+    name: "Sovereign Suede Chelsea Boots",
+    category: "Shoes",
+    subcategory: "Boots",
+    gender: "Unisex",
+    price: 11999,
+    rating: 4.8,
+    reviews: 82,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Taupe Suede", hex: "#B7AA98" },
+    ],
+    sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+    description:
+      "Sleek almond-toe Chelsea boots sculpted with water-repellent nubuck, high-tension elastic gussets, and a stacked Goodyear-welted leather sole.",
+    images: [
+      "/images/products/s-chelsea-boots-1.svg",
+      "/images/products/s-chelsea-boots-2.svg",
+    ],
+    featured: true,
+    newArrival: false,
+    bestseller: true,
+    inStock: true,
+    material: "Water-Resistant Calf Suede, Stacked Leather & Vibram Heel",
+    fit: "Streamlined last; true to UK sizing.",
+    details: [
+      "270-degree Goodyear welt construction",
+      "Woven heel pull tab with bronze thread",
+      "Full leather lining and arch support",
+      "Resoleable craft construction",
+    ],
+  },
+  {
+    id: "s-classic-loafers",
+    name: "Atelier Penny Leather Loafers",
+    category: "Shoes",
+    subcategory: "Loafers",
+    gender: "Unisex",
+    price: 9999,
+    rating: 4.8,
+    reviews: 67,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Burnished Bronze", hex: "#B08D57" },
+    ],
+    sizes: ["UK 5", "UK 6", "UK 7", "UK 8", "UK 9", "UK 10"],
+    description:
+      "Hand-sewn apron-toe penny loafers crafted in brushed box leather. Balanced on a subtly elevated rubber-injected leather outsole for all-day city wear.",
+    images: [
+      "/images/products/s-classic-loafers-1.svg",
+      "/images/products/s-classic-loafers-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "100% Brush-Off Box Calf Leather",
+    fit: "Structured fit that molds to the foot after two wears.",
+    details: [
+      "Hand-stitched beefroll moccasin apron",
+      "Shock-absorbing micro-lug rubber sole",
+      "Padded heel collar for zero break-in friction",
+      "Includes cedar-scented dust pouch",
+    ],
+  },
+  {
+    id: "s-street-runner",
+    name: "Strata Technical Street Runner",
+    category: "Shoes",
+    subcategory: "Sneakers",
+    gender: "Unisex",
+    price: 9499,
+    oldPrice: 10999,
+    rating: 4.7,
+    reviews: 109,
+    colors: [
+      { name: "Ivory / Taupe", hex: "#F7F4EE" },
+      { name: "Charcoal", hex: "#2A2927" },
+    ],
+    sizes: ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11"],
+    description:
+      "Layered tonal suede, technical ballistic mesh, and a sculpted EVA-rubber sole unit built for relentless urban movement without sacrificing quiet luxury aesthetics.",
+    images: [
+      "/images/products/s-street-runner-1.svg",
+      "/images/products/s-street-runner-2.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "Split Suede Overlays, Breathable Technical Mesh, Dual-Density EVA",
+    fit: "True to size with generous toe box.",
+    details: [
+      "Sculpted ergonomic midsole",
+      "Reflective heel piping for low-light visibility",
+      "Tonal suede mudguard reinforcement",
+      "Ultra-lightweight 340g per shoe",
+    ],
+  },
+  {
+    id: "s-platform-sneakers",
+    name: "Elevation Platform Sneakers",
+    category: "Shoes",
+    subcategory: "Sneakers",
+    gender: "Women",
+    price: 8499,
+    rating: 4.8,
+    reviews: 76,
+    colors: [
+      { name: "Ivory", hex: "#F7F4EE" },
+      { name: "Obsidian Black", hex: "#111111" },
+    ],
+    sizes: ["UK 4", "UK 5", "UK 6", "UK 7", "UK 8"],
+    description:
+      "Clean low-cut silhouette elevated by a 42mm architectural platform sole. Smooth matte leather upper with concealed eyelets for a seamless profile.",
+    images: [
+      "/images/products/s-platform-sneakers-1.svg",
+      "/images/products/s-platform-sneakers-2.svg",
+    ],
+    featured: false,
+    newArrival: false,
+    bestseller: true,
+    inStock: true,
+    material: "Smooth Nappa Leather, Lightweight Vulcanized Rubber Platform",
+    fit: "True to size.",
+    details: [
+      "42mm stacked tonal sole unit",
+      "Concealed blind eyelets",
+      "Memory-foam cushioned insole",
+      "Soft lambskin collar lining",
+    ],
+  },
+  {
+    id: "s-leather-heels",
+    name: "Aurelia Sculpted Leather Heels",
+    category: "Shoes",
+    subcategory: "Heels",
+    gender: "Women",
+    price: 9299,
+    rating: 4.9,
+    reviews: 54,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Bronze", hex: "#B08D57" },
+    ],
+    sizes: ["UK 4", "UK 5", "UK 6", "UK 7", "UK 8"],
+    description:
+      "Square-toe minimalist mules anchored by an architectural angled 65mm block heel. Supple calfskin straps hug the instep with poised stability.",
+    images: [
+      "/images/products/s-leather-heels-1.svg",
+      "/images/products/s-leather-heels-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "Supple Lambskin Upper, Lacquered Architectural Heel",
+    fit: "True to size; accommodates medium width comfortably.",
+    details: [
+      "65mm sculptural flared block heel",
+      "Square-cut contemporary toe box",
+      "Cushioned kidskin footbed",
+      "Non-slip forepart rubber inlay",
+    ],
+  },
+
+  // ================= ACCESSORIES (6) =================
+  {
+    id: "a-shoulder-bag",
+    name: "Avenue Structured Shoulder Bag",
+    category: "Accessories",
+    subcategory: "Bags",
+    gender: "Women",
+    price: 10999,
+    oldPrice: 12999,
+    rating: 4.9,
+    reviews: 118,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Burnished Bronze", hex: "#B08D57" },
+      { name: "Taupe", hex: "#B7AA98" },
+    ],
+    sizes: ["One Size"],
+    description:
+      "Geometric baguette silhouette crafted from structured box-calf leather with bespoke brushed-bronze clasp hardware and an adjustable shoulder strap.",
+    images: [
+      "/images/products/a-shoulder-bag-1.svg",
+      "/images/products/a-shoulder-bag-2.svg",
+      "/images/products/a-shoulder-bag-3.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "100% Vegetable-Tanned Box Calf Leather, Suede Interior",
+    fit: "Dimensions: 27cm W × 14cm H × 7cm D.",
+    details: [
+      "Custom MT BREND brushed-bronze magnetic clasp",
+      "Interior zip pocket and dual card slots",
+      "3-stage adjustable shoulder strap",
+      "Protective cotton dust bag included",
+    ],
+  },
+  {
+    id: "a-leather-crossbody",
+    name: "Nomad Minimal Leather Crossbody",
+    category: "Accessories",
+    subcategory: "Bags",
+    gender: "Unisex",
+    price: 7999,
+    rating: 4.8,
+    reviews: 88,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Charcoal", hex: "#2A2927" },
+    ],
+    sizes: ["One Size"],
+    description:
+      "Streamlined everyday utility crossbody rendered in pebbled full-grain leather. Sized cleanly for daily essentials with silent magnetic closure.",
+    images: [
+      "/images/products/a-leather-crossbody-1.svg",
+      "/images/products/a-leather-crossbody-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "Pebbled Full-Grain Leather, Heavy Cotton Canvas Lining",
+    fit: "Dimensions: 22cm W × 16cm H × 6cm D.",
+    details: [
+      "Detachable jacquard-webbing & leather strap",
+      "Rear slip pocket for quick phone access",
+      "Matte gunmetal hardware",
+      "Water-resistant edge paint finish",
+    ],
+  },
+  {
+    id: "a-minimal-watch",
+    name: "Chrono 01 Minimal Dress Watch",
+    category: "Accessories",
+    subcategory: "Watches",
+    gender: "Unisex",
+    price: 13999,
+    oldPrice: 15999,
+    rating: 4.9,
+    reviews: 103,
+    colors: [
+      { name: "Brushed Bronze / Black", hex: "#B08D57" },
+      { name: "Obsidian / Charcoal", hex: "#111111" },
+    ],
+    sizes: ["38mm"],
+    description:
+      "Ultra-thin 6.8mm 316L stainless steel case framing a matte sunray dial with architectural baton indices and sapphire crystal.",
+    images: [
+      "/images/products/a-minimal-watch-1.svg",
+      "/images/products/a-minimal-watch-2.svg",
+    ],
+    featured: true,
+    newArrival: false,
+    bestseller: true,
+    inStock: true,
+    material: "316L PVD Steel Case, Scratch-Proof Sapphire Crystal, Calfskin Strap",
+    fit: "38mm case diameter, 20mm quick-release strap.",
+    details: [
+      "Swiss Ronda quartz movement",
+      "5 ATM water resistance",
+      "Quick-release Italian leather strap",
+      "2-year international atelier warranty",
+    ],
+  },
+  {
+    id: "a-statement-sunglasses",
+    name: "Solstice Acetate Sunglasses",
+    category: "Accessories",
+    subcategory: "Eyewear",
+    gender: "Unisex",
+    price: 4999,
+    rating: 4.7,
+    reviews: 64,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Warm Taupe Tortoise", hex: "#B7AA98" },
+    ],
+    sizes: ["One Size"],
+    description:
+      "Hand-carved 8mm Mazzucchelli cellulose acetate frames with architectural bevelled edges, 5-barrel hinges, and 100% UVA/UVB polarized lenses.",
+    images: [
+      "/images/products/a-statement-sunglasses-1.svg",
+      "/images/products/a-statement-sunglasses-2.svg",
+    ],
+    featured: false,
+    newArrival: true,
+    bestseller: false,
+    inStock: true,
+    material: "Hand-Polished Mazzucchelli Acetate, CR-39 Polarized Lenses",
+    fit: "Lens 51mm / Bridge 21mm / Temple 145mm.",
+    details: [
+      "5-barrel stainless steel hinges",
+      "Internal bronze wire core visible in taupe edition",
+      "100% UV400 optical clarity",
+      "Includes structured vegan-leather travel case",
+    ],
+  },
+  {
+    id: "a-leather-belt",
+    name: "Atelier Bronze-Buckle Leather Belt",
+    category: "Accessories",
+    subcategory: "Belts",
+    gender: "Unisex",
+    price: 3299,
+    rating: 4.8,
+    reviews: 91,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Charcoal Espresso", hex: "#2A2927" },
+    ],
+    sizes: ["S (28-30)", "M (32-34)", "L (36-38)"],
+    description:
+      "Single-piece vegetable-tanned bridle leather belt anchored by a solid sand-cast brushed bronze buckle with beveled keeper.",
+    images: [
+      "/images/products/a-leather-belt-1.svg",
+      "/images/products/a-leather-belt-2.svg",
+    ],
+    featured: false,
+    newArrival: false,
+    bestseller: true,
+    inStock: true,
+    material: "100% Full-Grain Bridle Leather, Solid Brass-Bronze Buckle",
+    fit: "32mm classic architectural width.",
+    details: [
+      "Hand-burnished beveled edges",
+      "Solid sand-cast bronze hardware",
+      "5 precision-punched sizing holes",
+      "Ages with a rich natural patina",
+    ],
+  },
+  {
+    id: "a-signature-tote",
+    name: "Archive Oversized Leather Tote",
+    category: "Accessories",
+    subcategory: "Bags",
+    gender: "Unisex",
+    price: 12499,
+    rating: 4.9,
+    reviews: 71,
+    colors: [
+      { name: "Obsidian Black", hex: "#111111" },
+      { name: "Warm Taupe", hex: "#B7AA98" },
+      { name: "Raw Ivory Canvas", hex: "#F7F4EE" },
+    ],
+    sizes: ["One Size"],
+    description:
+      "Generously proportioned architectural carryall designed to accommodate a 16-inch laptop, studio documents, and weekend essentials without losing form.",
+    images: [
+      "/images/products/a-signature-tote-1.svg",
+      "/images/products/a-signature-tote-2.svg",
+    ],
+    featured: true,
+    newArrival: true,
+    bestseller: true,
+    inStock: true,
+    material: "Smooth Saddle Leather & Heavyweight Waxed Canvas Panels",
+    fit: "Dimensions: 42cm W × 33cm H × 15cm D.",
+    details: [
+      "Padded 16-inch laptop divider sleeve",
+      "Reinforced standing base with metal studs",
+      "Internal detachable zip clutch",
+      "Hand-stitched rolled leather handles",
+    ],
+  },
+];
+
+export function getProductById(id: string): Product | undefined {
+  return PRODUCTS.find((p) => p.id === id);
+}
+
+export function getProductsByCategory(category: ProductCategory): Product[] {
+  return PRODUCTS.filter((p) => p.category === category);
+}
+
+export function getRelatedProducts(product: Product, limit = 4): Product[] {
+  return PRODUCTS.filter(
+    (p) => p.id !== product.id && (p.category === product.category || p.gender === product.gender)
+  ).slice(0, limit);
+}

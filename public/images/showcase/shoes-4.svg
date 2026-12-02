@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <defs>
+    <linearGradient id="bg-SHOES-·-04" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BA6E8F"/>
+      <stop offset="100%" stop-color="#7B466A"/>
+    </linearGradient>
+    <radialGradient id="glow-SHOES-·-04" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FAF4F7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FAF4F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#bg-SHOES-·-04)"/>
+  <rect width="640" height="800" fill="url(#glow-SHOES-·-04)"/>
+  <rect x="26" y="26" width="588" height="748" fill="none" stroke="#FAF4F7" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="48" y="66" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#FAF4F7" opacity="0.78">MT BREND</text>
+  <text x="592" y="66" text-anchor="end" font-family="sans-serif" font-size="10" letter-spacing="2.5" fill="#0C0420">SHOES · 04</text>
+  
+      <g transform="translate(320, 410)">
+        <path d="M-135,55 L-125,-65 L-70,-65 L-65,25 C-10,35 70,40 145,55 L145,75 L-135,75 Z"
+          fill="#FAF4F7" stroke="#0C0420" stroke-width="2.2" stroke-linejoin="round"/>
+        <rect x="-125" y="5" width="46" height="70" fill="#D391B0" stroke="#0C0420" stroke-width="1.8"/>
+        <path d="M-10,20 Q45,-15 95,38" fill="none" stroke="#5D3C64" stroke-width="3"/>
+      </g>
+  <line x1="48" y1="698" x2="592" y2="698" stroke="#FAF4F7" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="48" y="728" font-family="Georgia, serif" font-size="22" letter-spacing="1.2" fill="#FAF4F7">Aurelia Sculpted Mule</text>
+  <text x="48" y="754" font-family="sans-serif" font-size="11" letter-spacing="2.5" fill="#0C0420">DUSTY ROSE BLOCK HEEL</text>
+</svg>

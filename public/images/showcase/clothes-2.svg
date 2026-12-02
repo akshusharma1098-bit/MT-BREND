@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" width="640" height="800">
+  <defs>
+    <linearGradient id="bg-CLOTHES-·-02" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#5D3C64"/>
+      <stop offset="100%" stop-color="#0C0420"/>
+    </linearGradient>
+    <radialGradient id="glow-CLOTHES-·-02" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#FAF4F7" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FAF4F7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="640" height="800" fill="url(#bg-CLOTHES-·-02)"/>
+  <rect width="640" height="800" fill="url(#glow-CLOTHES-·-02)"/>
+  <rect x="26" y="26" width="588" height="748" fill="none" stroke="#FAF4F7" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="48" y="66" font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#FAF4F7" opacity="0.78">MT BREND</text>
+  <text x="592" y="66" text-anchor="end" font-family="sans-serif" font-size="10" letter-spacing="2.5" fill="#D391B0">CLOTHES · 02</text>
+  
+      <g transform="translate(320, 390)">
+        <path d="M-45,-200 L-45,-150 M45,-200 L45,-150" stroke="#D391B0" stroke-width="2.2"/>
+        <path d="M-55,-150 C-22,-115 22,-115 55,-150 L74,-55 C95,65 120,165 130,220 C45,235 -45,235 -130,220 C-120,165 -95,65 -74,-55 Z"
+          fill="#BA6E8F" stroke="#FAF4F7" stroke-width="2"/>
+        <path d="M-55,-150 Q0,-102 55,-150" fill="none" stroke="#0C0420" stroke-width="2"/>
+        <path d="M-75,65 Q0,85 75,65" fill="none" stroke="#D391B0" stroke-width="1.4"/>
+      </g>
+  <line x1="48" y1="698" x2="592" y2="698" stroke="#FAF4F7" stroke-opacity="0.18" stroke-width="1"/>
+  <text x="48" y="728" font-family="Georgia, serif" font-size="22" letter-spacing="1.2" fill="#FAF4F7">Bias Satin Silhouette</text>
+  <text x="48" y="754" font-family="sans-serif" font-size="11" letter-spacing="2.5" fill="#D391B0">DUSTY ROSE & MAUVE BLUSH</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
+  <defs>
+    <linearGradient id="g-hero-editorial.svg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111111"/>
+      <stop offset="100%" stop-color="#2A2927"/>
+    </linearGradient>
+    <radialGradient id="spot-hero-editorial.svg" cx="55%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#B08D57" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#B08D57" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#g-hero-editorial.svg)"/>
+  <rect width="1600" height="1000" fill="url(#spot-hero-editorial.svg)"/>
+  <g opacity="0.14" stroke="#B08D57" stroke-width="1" fill="none">
+    <line x1="192" y1="0" x2="192" y2="1000"/>
+    <line x1="1408" y1="0" x2="1408" y2="1000"/>
+    <circle cx="800" cy="450" r="280"/>
+  </g>
+  
+    <g transform="translate(800, 490)" fill="none" stroke="#F7F4EE" stroke-opacity="0.24" stroke-width="1.6">
+      <path d="M-240,-310 L-130,-355 L-75,-280 L-20,-355 L90,-310 L140,-40 L85,-20 L50,-160 L58,340 L-198,340 L-190,-160 L-225,-20 L-280,-40 Z" fill="#181715" fill-opacity="0.65"/>
+      <path d="M40,-275 L120,-310 L165,-245 L210,-310 L290,-275 L335,-15 L285,5 L258,-120 L265,340 L65,340 L72,-120 L45,5 L-5,-15 Z" fill="#22201D" fill-opacity="0.55"/>
+      <line x1="-75" y1="-280" x2="-75" y2="340" stroke="#B08D57" stroke-opacity="0.5"/>
+      <line x1="165" y1="-245" x2="165" y2="340" stroke="#B08D57" stroke-opacity="0.4"/>
+    </g>
+  
+  <text x="128" y="900" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#B08D57" opacity="0.8">MT BREND ATELIER — ARCHIVE 01</text>
+  <text x="1472" y="900" text-anchor="end" font-family="Georgia, serif" font-size="16" letter-spacing="3" fill="#B08D57" opacity="0.65">AUTUMN / WINTER</text>
+</svg>
