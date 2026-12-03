@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F4EE]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F2E7]" />}>
       <ShopCatalog
         title="ALL COLLECTIONS"
         subtitle="Architectural silhouettes, natural textiles, and contemporary accessories crafted to endure."

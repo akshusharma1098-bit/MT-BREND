@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Newsletter } from "@/components/Newsletter";
+import { BrandLogo } from "@/components/BrandLogo";
 
-const FOOTER_GROUPS = [
+const FOOTER_COLUMNS = [
   {
     title: "SHOP",
     links: [
@@ -14,11 +14,11 @@ const FOOTER_GROUPS = [
     ],
   },
   {
-    title: "COMPANY",
+    title: "EXPLORE",
     links: [
-      { label: "About", href: "/#editorial" },
-      { label: "Contact", href: "/account" },
-      { label: "Careers", href: "/shop" },
+      { label: "New Arrivals", href: "/shop?filter=new" },
+      { label: "Collections", href: "/shop" },
+      { label: "Lookbook", href: "/#lookbook" },
     ],
   },
   {
@@ -27,98 +27,87 @@ const FOOTER_GROUPS = [
       { label: "Shipping", href: "/checkout" },
       { label: "Returns", href: "/account" },
       { label: "FAQ", href: "/shop" },
+      { label: "Contact", href: "/account" },
     ],
   },
   {
-    title: "LEGAL",
+    title: "SOCIAL",
     links: [
-      { label: "Privacy", href: "/account" },
-      { label: "Terms", href: "/account" },
+      { label: "Instagram", href: "#instagram", external: true },
+      { label: "Pinterest", href: "#pinterest", external: true },
+      { label: "TikTok", href: "#tiktok", external: true },
     ],
   },
 ];
-
-const SOCIALS = ["Instagram", "Pinterest", "Facebook", "TikTok"];
 
 export function Footer() {
   return (
     <footer
       id="footer"
-      className="bg-[#111111] text-[#F7F4EE] border-t border-[#F7F4EE]/10 pt-16 sm:pt-24 pb-10"
+      className="bg-[#111111] text-[#F8F2E7] pt-18 sm:pt-24 pb-10 border-t border-[#B8893D]/25"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        {/* Top Row: Oversized Brand Mark + Newsletter */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-[#F7F4EE]/12">
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <Link
-                href="/"
-                className="font-serif text-4xl sm:text-6xl xl:text-7xl tracking-[0.22em] font-light uppercase block"
-              >
-                MT BREND
-              </Link>
-              <p className="mt-4 text-xs tracking-[0.35em] uppercase text-[#B7AA98]">
-                WEAR YOUR IDENTITY.
-              </p>
-            </div>
-            <p className="mt-8 max-w-sm text-xs leading-relaxed text-[#B7AA98]/80">
-              Contemporary luxury silhouettes crafted for movement, proportion, and quiet permanence. Flagship Studio: Mumbai / New Delhi / London.
+        {/* Top Large Logo */}
+        <div className="pb-14 border-b border-[#F8F2E7]/12 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <Link href="/" className="inline-block">
+              <BrandLogo variant="light" size="xl" />
+            </Link>
+            <p className="mt-4 text-xs tracking-[0.36em] uppercase text-[#D8B56A]">
+              WEAR YOUR IDENTITY.
             </p>
           </div>
-
-          <div className="lg:col-span-6 lg:flex lg:justify-end">
-            <Newsletter />
-          </div>
+          <p className="max-w-xs text-xs leading-relaxed text-[#EFE4D0]/65">
+            Luxury Editorial Fashion &amp; Digital Showroom. Mumbai · New Delhi · London.
+          </p>
         </div>
 
-        {/* Middle Row: Links Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-8 py-14 border-b border-[#F7F4EE]/12">
-          {FOOTER_GROUPS.map((group) => (
-            <div key={group.title}>
-              <h4 className="text-[11px] tracking-[0.26em] uppercase text-[#B08D57] mb-5">
-                {group.title}
+        {/* Columns */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 py-14 border-b border-[#F8F2E7]/12">
+          {FOOTER_COLUMNS.map((col) => (
+            <div key={col.title}>
+              <h4 className="text-[11px] tracking-[0.28em] uppercase text-[#B8893D] mb-5">
+                {col.title}
               </h4>
               <ul className="space-y-3">
-                {group.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="group relative inline-block text-sm text-[#F7F4EE]/80 hover:text-[#FFFFFF] transition-colors"
-                    >
-                      <span>{link.label}</span>
-                      <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-[#B08D57] transition-all duration-300 group-hover:w-full" />
-                    </Link>
+                {col.links.map((item) => (
+                  <li key={item.label}>
+                    {"external" in item && item.external ? (
+                      <a
+                        href={item.href}
+                        onClick={(e) => e.preventDefault()}
+                        className="group relative inline-block text-sm text-[#EFE4D0]/80 hover:text-[#D8B56A] transition-colors"
+                      >
+                        <span>{item.label}</span>
+                        <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-[#B8893D] transition-all duration-300 group-hover:w-full" />
+                      </a>
+                    ) : (
+                      <Link
+                        href={item.href}
+                        className="group relative inline-block text-sm text-[#EFE4D0]/80 hover:text-[#D8B56A] transition-colors"
+                      >
+                        <span>{item.label}</span>
+                        <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-[#B8893D] transition-all duration-300 group-hover:w-full" />
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-
-          <div className="col-span-2 sm:col-span-4 lg:col-span-1">
-            <h4 className="text-[11px] tracking-[0.26em] uppercase text-[#B08D57] mb-5">
-              SOCIAL
-            </h4>
-            <ul className="flex flex-wrap lg:flex-col gap-4 lg:gap-3">
-              {SOCIALS.map((social) => (
-                <li key={social}>
-                  <a
-                    href={`#${social.toLowerCase()}`}
-                    onClick={(e) => e.preventDefault()}
-                    className="group relative inline-block text-sm text-[#F7F4EE]/80 hover:text-[#FFFFFF] transition-colors"
-                  >
-                    <span>{social}</span>
-                    <span className="absolute left-0 -bottom-0.5 h-[1px] w-0 bg-[#B08D57] transition-all duration-300 group-hover:w-full" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Legal Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] tracking-[0.2em] uppercase text-[#B7AA98]/70">
-          <p>© {new Date().getFullYear()} MT BREND. ALL RIGHTS RESERVED.</p>
-          <p>PRICES IN INR — COMPLIMENTARY SHIPPING ABOVE ₹4,999</p>
+        {/* Bottom Legal */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[11px] tracking-[0.22em] uppercase text-[#EFE4D0]/60">
+          <p>© 2026 MT BREND</p>
+          <div className="flex items-center gap-6">
+            <Link href="/account" className="hover:text-[#D8B56A] transition-colors">
+              Privacy
+            </Link>
+            <Link href="/account" className="hover:text-[#D8B56A] transition-colors">
+              Terms
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

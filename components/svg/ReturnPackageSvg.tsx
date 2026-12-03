@@ -20,13 +20,13 @@ export function ReturnPackageSvg({ className = "w-10 h-10" }: SvgProps) {
       <path d="M14 21L21 12H43L50 21" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
       <path
         d="M23 36C23 31.5817 26.5817 28 31 28H39"
-        stroke="#B08D57"
+        stroke="#B8893D"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
       <path
         d="M35 24L39.5 28L35 32"
-        stroke="#B08D57"
+        stroke="#B8893D"
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"

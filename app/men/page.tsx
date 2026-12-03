@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function MenPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F4EE]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F2E7]" />}>
       <ShopCatalog
         title="MEN"
         subtitle="Built for the modern wardrobe. Brushed twill overshirts, double-faced wool outerwear, and pleated relaxed tailoring."

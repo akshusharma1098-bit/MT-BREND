@@ -19,7 +19,7 @@ export function BagSvg({ className = "w-10 h-10", animate = true }: SvgProps) {
     >
       <path
         d="M22 22V17C22 11.4772 26.4772 7 32 7C37.5228 7 42 11.4772 42 17V22"
-        stroke="#B08D57"
+        stroke="#B8893D"
         strokeWidth="1.4"
         strokeLinecap="round"
       />
@@ -30,7 +30,7 @@ export function BagSvg({ className = "w-10 h-10", animate = true }: SvgProps) {
         strokeLinejoin="round"
       />
       <line x1="20" y1="30" x2="44" y2="30" stroke="currentColor" strokeWidth="1" opacity="0.45" />
-      <circle cx="32" cy="40" r="3" stroke="#B08D57" strokeWidth="1.3" />
+      <circle cx="32" cy="40" r="3" stroke="#B8893D" strokeWidth="1.3" />
     </motion.svg>
   );
 }

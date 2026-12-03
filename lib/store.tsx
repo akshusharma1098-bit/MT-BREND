@@ -141,21 +141,28 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [flyingItems, setFlyingItems] = useState<FlyingItem[]>([]);
 
   useEffect(() => {
-    try {
-      const savedCart = localStorage.getItem(STORAGE_KEYS.cart);
-      const savedWishlist = localStorage.getItem(STORAGE_KEYS.wishlist);
-      const savedOrders = localStorage.getItem(STORAGE_KEYS.orders);
-      const savedAddresses = localStorage.getItem(STORAGE_KEYS.addresses);
+    let active = true;
+    Promise.resolve().then(() => {
+      if (!active) return;
+      try {
+        const savedCart = localStorage.getItem(STORAGE_KEYS.cart);
+        const savedWishlist = localStorage.getItem(STORAGE_KEYS.wishlist);
+        const savedOrders = localStorage.getItem(STORAGE_KEYS.orders);
+        const savedAddresses = localStorage.getItem(STORAGE_KEYS.addresses);
 
-      if (savedCart) setCart(JSON.parse(savedCart));
-      if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
-      if (savedOrders) setOrders(JSON.parse(savedOrders));
-      if (savedAddresses) setAddresses(JSON.parse(savedAddresses));
-    } catch {
-      // Ignore storage read errors in restricted environments
-    } finally {
-      setHydrated(true);
-    }
+        if (savedCart) setCart(JSON.parse(savedCart));
+        if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+        if (savedOrders) setOrders(JSON.parse(savedOrders));
+        if (savedAddresses) setAddresses(JSON.parse(savedAddresses));
+      } catch {
+        // Ignore storage read errors in restricted environments
+      } finally {
+        setHydrated(true);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {

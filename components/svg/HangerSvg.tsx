@@ -34,7 +34,7 @@ export function HangerSvg({ className = "w-10 h-10", animate = true }: SvgProps)
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <line x1="16" y1="49" x2="48" y2="49" stroke="#B08D57" strokeWidth="1.3" strokeLinecap="round" />
+      <line x1="16" y1="49" x2="48" y2="49" stroke="#B8893D" strokeWidth="1.3" strokeLinecap="round" />
     </motion.svg>
   );
 }

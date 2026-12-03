@@ -7,56 +7,37 @@ import { ShieldPaymentSvg } from "@/components/svg/ShieldPaymentSvg";
 import { ReturnPackageSvg } from "@/components/svg/ReturnPackageSvg";
 
 const BENEFITS = [
-  {
-    title: "PREMIUM QUALITY",
-    description: "Italian wool, organic Belgian flax, and full-grain calfskin crafted for enduring wear.",
-    Icon: HangerSvg,
-  },
-  {
-    title: "FAST DELIVERY",
-    description: "Complimentary insured express dispatch across India on orders above ₹4,999.",
-    Icon: DeliveryBoxSvg,
-  },
-  {
-    title: "SECURE CHECKOUT",
-    description: "Encrypted UPI, cards, and net-banking checkout engineered for effortless peace of mind.",
-    Icon: ShieldPaymentSvg,
-  },
-  {
-    title: "EASY RETURNS",
-    description: "14-day complimentary doorstep pick-up and atelier size exchanges with zero friction.",
-    Icon: ReturnPackageSvg,
-  },
+  { label: "PREMIUM QUALITY", Icon: HangerSvg },
+  { label: "FAST DELIVERY", Icon: DeliveryBoxSvg },
+  { label: "SECURE CHECKOUT", Icon: ShieldPaymentSvg },
+  { label: "EASY RETURNS", Icon: ReturnPackageSvg },
 ];
 
 export function Benefits() {
   return (
     <section
-      aria-label="MT BREND Brand Commitments"
-      className="bg-[#F7F4EE] text-[#111111] py-20 sm:py-24 border-t border-b border-[#111111]/10"
+      aria-label="MT BREND Commitments Strip"
+      className="bg-[#EFE4D0]/65 text-[#111111] py-10 sm:py-12 border-b border-[#111111]/12"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-[#111111]/15">
           {BENEFITS.map((item, idx) => {
             const Icon = item.Icon;
             return (
               <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
+                key={item.label}
+                initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.55, delay: idx * 0.08 }}
-                className="group border border-[#111111]/12 bg-[#FFFFFF]/75 p-7 sm:p-8 hover:border-[#B08D57] transition-colors"
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.45, delay: idx * 0.06 }}
+                className="group flex items-center justify-center gap-3.5 py-5 px-4 cursor-default"
               >
-                <div className="mb-6 inline-flex text-[#111111] group-hover:text-[#B08D57] transition-colors">
-                  <Icon className="w-11 h-11" />
-                </div>
-                <h3 className="font-serif text-lg tracking-[0.12em] uppercase">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm text-[#5C5852] leading-relaxed">
-                  {item.description}
-                </p>
+                <span className="text-[#111111] group-hover:text-[#B8893D] transition-colors">
+                  <Icon className="w-7 h-7" />
+                </span>
+                <span className="text-[11px] sm:text-xs tracking-[0.24em] uppercase font-medium text-[#111111] group-hover:text-[#B8893D] transition-colors">
+                  {item.label}
+                </span>
               </motion.div>
             );
           })}

@@ -10,7 +10,7 @@ export function formatINR(amount: number): string {
   }).format(amount);
 }
 
-export const FREE_SHIPPING_THRESHOLD = 4999;
+export const FREE_SHIPPING_THRESHOLD = 2999;
 
 export function calculateDiscountPercent(price: number, oldPrice?: number): number | null {
   if (!oldPrice || oldPrice <= price) return null;

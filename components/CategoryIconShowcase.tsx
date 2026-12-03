@@ -141,7 +141,7 @@ export function CategoryIconShowcase() {
   return (
     <section
       aria-label="Clothes, Shoes, and Jewellery Showcases"
-      className="bg-[#F7F4EE] text-[#111111] py-20 sm:py-28 border-b border-[#111111]/10"
+      className="bg-[#F8F2E7] text-[#111111] py-20 sm:py-28 border-b border-[#111111]/10"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12 space-y-20 sm:space-y-24">
         {SHOWCASE_GROUPS.map((group, groupIdx) => {
@@ -165,13 +165,13 @@ export function CategoryIconShowcase() {
                     <Icon className="w-9 h-9" />
                   </div>
                   <div>
-                    <p className="text-[11px] tracking-[0.3em] uppercase text-[#B08D57]">
+                    <p className="text-[11px] tracking-[0.3em] uppercase text-[#B8893D]">
                       {group.eyebrow}
                     </p>
                     <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-light tracking-[0.06em] uppercase">
                       {group.title}
                     </h2>
-                    <p className="mt-2 max-w-xl text-sm text-[#5C5852]">
+                    <p className="mt-2 max-w-xl text-sm text-[#25221E]">
                       {group.description}
                     </p>
                   </div>
@@ -180,7 +180,7 @@ export function CategoryIconShowcase() {
                 <Link
                   href={group.ctaHref}
                   data-cursor="EXPLORE"
-                  className="group inline-flex items-center gap-2.5 self-start md:self-auto border border-[#111111]/25 px-6 py-3 text-[11px] tracking-[0.22em] uppercase hover:border-[#B08D57] transition-colors"
+                  className="group inline-flex items-center gap-2.5 self-start md:self-auto border border-[#111111]/25 px-6 py-3 text-[11px] tracking-[0.22em] uppercase hover:border-[#B8893D] transition-colors"
                 >
                   <span>{group.ctaLabel}</span>
                   <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -205,21 +205,21 @@ export function CategoryIconShowcase() {
                       data-cursor="VIEW"
                       className="group block border border-[#111111]/12 bg-[#FFFFFF] overflow-hidden"
                     >
-                      <div className="relative aspect-[4/5] overflow-hidden bg-[#EAE3D5]">
+                      <div className="relative aspect-[4/5] overflow-hidden bg-[#EFE4D0]">
                         <EditorialImage
                           src={item.image}
                           alt={`${group.title} — ${item.title}`}
                           className="transition-transform duration-700 ease-out group-hover:scale-105"
                         />
-                        <span className="absolute left-3 top-3 bg-[#F7F4EE]/92 px-2.5 py-1 text-[9px] tracking-[0.22em] uppercase text-[#111111]">
+                        <span className="absolute left-3 top-3 bg-[#F8F2E7]/92 px-2.5 py-1 text-[9px] tracking-[0.22em] uppercase text-[#111111]">
                           {item.tag}
                         </span>
                       </div>
                       <div className="flex items-center justify-between px-4 py-3.5 border-t border-[#111111]/10">
-                        <span className="font-serif text-sm sm:text-base truncate group-hover:text-[#B08D57] transition-colors">
+                        <span className="font-serif text-sm sm:text-base truncate group-hover:text-[#B8893D] transition-colors">
                           {item.title}
                         </span>
-                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#5C5852] group-hover:text-[#B08D57] group-hover:translate-x-0.5 transition-all" />
+                        <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#25221E] group-hover:text-[#B8893D] group-hover:translate-x-0.5 transition-all" />
                       </div>
                     </Link>
                   </motion.div>

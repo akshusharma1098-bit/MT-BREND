@@ -78,10 +78,10 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
       id: "details",
       title: "DETAILS",
       content: (
-        <ul className="space-y-2 text-sm text-[#5C5852]">
+        <ul className="space-y-2 text-sm text-[#25221E]">
           {product.details.map((d) => (
             <li key={d} className="flex items-start gap-2.5">
-              <span className="mt-2 h-1 w-1 rounded-full bg-[#B08D57] shrink-0" />
+              <span className="mt-2 h-1 w-1 rounded-full bg-[#B8893D] shrink-0" />
               <span>{d}</span>
             </li>
           ))}
@@ -91,18 +91,18 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
     {
       id: "material",
       title: "MATERIAL",
-      content: <p className="text-sm text-[#5C5852] leading-relaxed">{product.material}</p>,
+      content: <p className="text-sm text-[#25221E] leading-relaxed">{product.material}</p>,
     },
     {
       id: "fit",
       title: "SIZE & FIT",
-      content: <p className="text-sm text-[#5C5852] leading-relaxed">{product.fit}</p>,
+      content: <p className="text-sm text-[#25221E] leading-relaxed">{product.fit}</p>,
     },
     {
       id: "shipping",
       title: "SHIPPING",
       content: (
-        <p className="text-sm text-[#5C5852] leading-relaxed">
+        <p className="text-sm text-[#25221E] leading-relaxed">
           Complimentary express courier dispatch across India on orders above ₹4,999. Standard orders dispatch within 24 hours in signature MT BREND garment packaging.
         </p>
       ),
@@ -111,7 +111,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
       id: "returns",
       title: "RETURNS",
       content: (
-        <p className="text-sm text-[#5C5852] leading-relaxed">
+        <p className="text-sm text-[#25221E] leading-relaxed">
           14-day complimentary return and size exchange from delivery date. Pieces must retain original atelier tags and unworn condition.
         </p>
       ),
@@ -119,10 +119,10 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
   ];
 
   return (
-    <div className="pt-24 sm:pt-28 pb-20 bg-[#F7F4EE] text-[#111111]">
+    <div className="pt-28 sm:pt-32 pb-20 bg-[#F8F2E7] text-[#111111]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         {/* Breadcrumb */}
-        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#5C5852]">
+        <nav aria-label="Breadcrumb" className="mb-8 flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-[#25221E]">
           <Link href="/" className="hover:text-[#111111]">Home</Link>
           <span>/</span>
           <Link href={`/${product.category.toLowerCase()}`} className="hover:text-[#111111]">
@@ -141,7 +141,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
               onMouseMove={handleMouseMove}
               onMouseLeave={() => setZoomed(false)}
               data-cursor={zoomed ? "RESET" : "ZOOM"}
-              className="relative aspect-[3/4] overflow-hidden bg-[#EAE3D5] border border-[#111111]/12 cursor-zoom-in"
+              className="relative aspect-[3/4] overflow-hidden bg-[#EFE4D0] border border-[#111111]/12 cursor-zoom-in"
             >
               <EditorialImage
                 src={activeImage}
@@ -159,7 +159,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                   }}
                 />
               )}
-              <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 bg-[#F7F4EE]/90 px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase border border-[#111111]/12">
+              <span className="pointer-events-none absolute bottom-4 right-4 inline-flex items-center gap-1.5 bg-[#F8F2E7]/90 px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase border border-[#111111]/12">
                 <ZoomIn className="h-3.5 w-3.5" />
                 <span>{zoomed ? "CLICK TO EXIT ZOOM" : "CLICK TO ZOOM"}</span>
               </span>
@@ -175,7 +175,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                   aria-label={`View image ${idx + 1}`}
                   className={`aspect-[3/4] overflow-hidden border transition-all ${
                     idx === activeImageIdx
-                      ? "border-[#B08D57] ring-1 ring-[#B08D57]"
+                      ? "border-[#B8893D] ring-1 ring-[#B8893D]"
                       : "border-[#111111]/12 opacity-75 hover:opacity-100"
                   }`}
                 >
@@ -189,7 +189,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-28 space-y-7">
               <div>
-                <p className="text-[11px] tracking-[0.32em] uppercase text-[#B08D57]">
+                <p className="text-[11px] tracking-[0.32em] uppercase text-[#B8893D]">
                   MT BREND · {product.subcategory}
                 </p>
                 <h1 className="mt-2 font-serif text-3xl sm:text-4xl font-light tracking-[0.03em] leading-tight">
@@ -202,27 +202,27 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                       {formatINR(product.price)}
                     </span>
                     {product.oldPrice && (
-                      <span className="text-sm text-[#5C5852] line-through">
+                      <span className="text-sm text-[#25221E] line-through">
                         {formatINR(product.oldPrice)}
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-center gap-1.5 text-xs">
-                    <Star className="h-3.5 w-3.5 fill-[#B08D57] text-[#B08D57]" />
+                    <Star className="h-3.5 w-3.5 fill-[#B8893D] text-[#B8893D]" />
                     <span className="font-medium">{product.rating}</span>
-                    <span className="text-[#5C5852]">({product.reviews} reviews)</span>
+                    <span className="text-[#25221E]">({product.reviews} reviews)</span>
                   </div>
                 </div>
 
-                <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#5C5852]">
+                <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#25221E]">
                   {product.description}
                 </p>
               </div>
 
               {/* Colors */}
               <div className="pt-2 border-t border-[#111111]/10">
-                <p className="text-[11px] tracking-[0.22em] uppercase text-[#2A2927] mb-3">
+                <p className="text-[11px] tracking-[0.22em] uppercase text-[#25221E] mb-3">
                   COLOR: <span className="font-medium text-[#111111]">{activeColor.name}</span>
                 </p>
                 <div className="flex items-center gap-3">
@@ -234,7 +234,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                       aria-label={`Color ${color.name}`}
                       className={`h-8 w-8 rounded-full border transition-all ${
                         idx === selectedColorIdx
-                          ? "ring-2 ring-[#B08D57] ring-offset-2 ring-offset-[#F7F4EE] border-[#111111]"
+                          ? "ring-2 ring-[#B8893D] ring-offset-2 ring-offset-[#F8F2E7] border-[#111111]"
                           : "border-[#111111]/25 hover:scale-105"
                       }`}
                       style={{ backgroundColor: color.hex }}
@@ -246,13 +246,13 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
               {/* Sizes + Size Guide */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-[11px] tracking-[0.22em] uppercase text-[#2A2927]">
+                  <p className="text-[11px] tracking-[0.22em] uppercase text-[#25221E]">
                     SIZE: <span className="font-medium text-[#111111]">{selectedSize}</span>
                   </p>
                   <button
                     type="button"
                     onClick={() => setSizeGuideOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-[#B08D57] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.18em] uppercase text-[#B8893D] hover:underline"
                   >
                     <Ruler className="h-3.5 w-3.5" />
                     <span>Size Guide</span>
@@ -267,7 +267,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                       onClick={() => setSelectedSize(size)}
                       className={`min-w-[52px] px-4 py-2.5 text-xs tracking-[0.15em] uppercase border transition-colors ${
                         selectedSize === size
-                          ? "border-[#111111] bg-[#111111] text-[#F7F4EE]"
+                          ? "border-[#111111] bg-[#111111] text-[#F8F2E7]"
                           : "border-[#111111]/20 bg-[#FFFFFF]/60 hover:border-[#111111]"
                       }`}
                     >
@@ -279,7 +279,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
 
               {/* Quantity */}
               <div className="flex items-center gap-6">
-                <span className="text-[11px] tracking-[0.22em] uppercase text-[#2A2927]">
+                <span className="text-[11px] tracking-[0.22em] uppercase text-[#25221E]">
                   QUANTITY
                 </span>
                 <div className="inline-flex items-center border border-[#111111]/25 bg-[#FFFFFF]/60">
@@ -322,7 +322,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                     onClick={() => toggleWishlist(product.id)}
                     className={`flex items-center justify-center gap-2.5 border py-3.5 text-xs tracking-[0.22em] uppercase transition-colors ${
                       wishlisted
-                        ? "border-[#B08D57] bg-[#FFFFFF] text-[#B08D57]"
+                        ? "border-[#B8893D] bg-[#FFFFFF] text-[#B8893D]"
                         : "border-[#111111]/30 hover:border-[#111111]"
                     }`}
                   >
@@ -347,7 +347,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                         <span>{item.title}</span>
                         <ChevronDown
                           className={`h-4 w-4 transition-transform duration-300 ${
-                            isOpen ? "rotate-180 text-[#B08D57]" : ""
+                            isOpen ? "rotate-180 text-[#B8893D]" : ""
                           }`}
                         />
                       </button>
@@ -377,7 +377,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
           <section className="mt-24 pt-16 border-t border-[#111111]/12">
             <div className="flex items-end justify-between mb-10">
               <div>
-                <p className="text-[11px] tracking-[0.3em] uppercase text-[#B08D57] mb-2">
+                <p className="text-[11px] tracking-[0.3em] uppercase text-[#B8893D] mb-2">
                   COMPLETE THE SILHOUETTE
                 </p>
                 <h2 className="font-serif text-3xl sm:text-4xl font-light uppercase">
@@ -386,7 +386,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
               </div>
               <Link
                 href="/shop"
-                className="text-xs tracking-[0.22em] uppercase border-b border-[#111111]/30 pb-1 hover:border-[#B08D57]"
+                className="text-xs tracking-[0.22em] uppercase border-b border-[#111111]/30 pb-1 hover:border-[#B8893D]"
               >
                 SHOP ALL
               </Link>
@@ -411,7 +411,7 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
               initial={{ opacity: 0, scale: 0.95, y: 12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 8 }}
-              className="relative z-10 w-full max-w-lg bg-[#F7F4EE] p-7 sm:p-9 border border-[#111111]/15 shadow-2xl"
+              className="relative z-10 w-full max-w-lg bg-[#F8F2E7] p-7 sm:p-9 border border-[#111111]/15 shadow-2xl"
               role="dialog"
               aria-modal="true"
               aria-label="Size Guide"
@@ -428,13 +428,13 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                   <X className="h-5 w-5" />
                 </button>
               </div>
-              <p className="mt-4 text-xs text-[#5C5852] leading-relaxed">
+              <p className="mt-4 text-xs text-[#25221E] leading-relaxed">
                 Measurements in inches. Our tailoring favors an intentional contemporary drape.
               </p>
               <div className="mt-5 overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-[#111111]/20 text-[10px] tracking-[0.2em] uppercase text-[#B08D57]">
+                    <tr className="border-b border-[#111111]/20 text-[10px] tracking-[0.2em] uppercase text-[#B8893D]">
                       <th className="py-2.5 pr-4">Size</th>
                       <th className="py-2.5 pr-4">Chest</th>
                       <th className="py-2.5 pr-4">Waist</th>
@@ -451,9 +451,9 @@ export function ProductDetailView({ product, related }: ProductDetailViewProps) 
                     ].map((row) => (
                       <tr key={row[0]}>
                         <td className="py-2.5 pr-4 font-medium">{row[0]}</td>
-                        <td className="py-2.5 pr-4 text-[#5C5852]">{row[1]}</td>
-                        <td className="py-2.5 pr-4 text-[#5C5852]">{row[2]}</td>
-                        <td className="py-2.5 text-[#5C5852]">{row[3]}</td>
+                        <td className="py-2.5 pr-4 text-[#25221E]">{row[1]}</td>
+                        <td className="py-2.5 pr-4 text-[#25221E]">{row[2]}</td>
+                        <td className="py-2.5 text-[#25221E]">{row[3]}</td>
                       </tr>
                     ))}
                   </tbody>

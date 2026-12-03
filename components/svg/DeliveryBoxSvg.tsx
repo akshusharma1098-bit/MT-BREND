@@ -24,7 +24,7 @@ export function DeliveryBoxSvg({ className = "w-10 h-10" }: SvgProps) {
       />
       <path d="M10 20L32 31L54 20" stroke="currentColor" strokeWidth="1.4" />
       <path d="M32 31V55" stroke="currentColor" strokeWidth="1.4" />
-      <path d="M21 14.5L43 25.5" stroke="#B08D57" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M21 14.5L43 25.5" stroke="#B8893D" strokeWidth="1.5" strokeLinecap="round" />
     </motion.svg>
   );
 }

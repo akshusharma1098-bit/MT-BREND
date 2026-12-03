@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Heart, Menu, Search, ShoppingBag, User } from "lucide-react";
 import { useStore } from "@/lib/store";
 import { cn } from "@/lib/utils";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const NAV_LINKS = [
   { label: "WOMEN", href: "/women" },
@@ -14,7 +15,6 @@ const NAV_LINKS = [
   { label: "SHOES", href: "/shoes" },
   { label: "ACCESSORIES", href: "/accessories" },
   { label: "NEW ARRIVALS", href: "/shop?filter=new" },
-  { label: "COLLECTIONS", href: "/shop" },
 ];
 
 export function Navbar() {
@@ -33,7 +33,7 @@ export function Navbar() {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 40);
+      setScrolled(window.scrollY > 36);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -46,46 +46,47 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
-          isTransparent
-            ? "bg-transparent text-[#F7F4EE] py-6 border-b border-transparent"
-            : "bg-[#F7F4EE]/92 backdrop-blur-md text-[#111111] py-3.5 border-b border-[#111111]/10"
+          "fixed left-0 right-0 z-50 transition-all duration-500",
+          scrolled ? "top-0 px-0" : "top-8 px-3 sm:px-6 lg:px-10 pt-3"
         )}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
-          {/* Left: Brand Wordmark */}
-          <Link
-            href="/"
-            data-cursor="HOME"
-            className="font-serif text-xl sm:text-2xl tracking-[0.28em] font-light uppercase whitespace-nowrap transition-opacity hover:opacity-80"
-          >
-            MT BREND
+        <div
+          className={cn(
+            "mx-auto flex items-center justify-between transition-all duration-500",
+            scrolled
+              ? "max-w-full bg-[#F8F2E7]/94 backdrop-blur-md text-[#111111] border-b border-[#111111]/12 px-5 sm:px-8 lg:px-12 py-3.5 shadow-sm"
+              : isTransparent
+              ? "max-w-[1440px] bg-[#111111]/25 backdrop-blur-sm text-[#F8F2E7] border border-[#F8F2E7]/15 px-5 sm:px-8 py-3.5"
+              : "max-w-[1440px] bg-[#F8F2E7]/92 backdrop-blur-md text-[#111111] border border-[#111111]/12 px-5 sm:px-8 py-3.5"
+          )}
+        >
+          {/* Left: Prominent Brand Logo */}
+          <Link href="/" data-cursor="HOME" className="transition-opacity hover:opacity-85">
+            <BrandLogo variant={isTransparent ? "light" : "dark"} size="md" />
           </Link>
 
-          {/* Center: Desktop Editorial Links */}
+          {/* Center: Floating Editorial Links */}
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-7 xl:gap-9"
+            className="hidden lg:flex items-center gap-8 xl:gap-10"
           >
             {NAV_LINKS.map((item) => {
-              const active =
-                item.href === pathname ||
-                (item.href === "/shop" && pathname === "/shop");
+              const active = item.href === pathname;
               return (
                 <Link
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "group relative text-[11px] tracking-[0.22em] uppercase font-medium py-1 transition-colors",
+                    "group relative text-[11px] tracking-[0.24em] uppercase font-medium py-1 transition-colors",
                     isTransparent
-                      ? "text-[#F7F4EE]/90 hover:text-[#FFFFFF]"
-                      : "text-[#111111]/85 hover:text-[#111111]"
+                      ? "text-[#F8F2E7]/90 hover:text-[#D8B56A]"
+                      : "text-[#111111]/85 hover:text-[#B8893D]"
                   )}
                 >
                   {item.label}
                   <span
                     className={cn(
-                      "absolute left-0 -bottom-0.5 h-[1px] bg-[#B08D57] transition-all duration-300",
+                      "absolute left-0 -bottom-0.5 h-[1px] bg-[#B8893D] transition-all duration-300",
                       active ? "w-full" : "w-0 group-hover:w-full"
                     )}
                   />
@@ -101,7 +102,7 @@ export function Navbar() {
               onClick={openSearch}
               aria-label="Open search"
               data-cursor="SEARCH"
-              className="p-1.5 transition-opacity hover:opacity-70"
+              className="p-1.5 transition-colors hover:text-[#B8893D]"
             >
               <Search className="h-[18px] w-[18px] stroke-[1.5]" />
             </button>
@@ -109,11 +110,11 @@ export function Navbar() {
             <Link
               href="/wishlist"
               aria-label={`Wishlist (${wishlist.length} items)`}
-              className="hidden sm:inline-flex relative p-1.5 transition-opacity hover:opacity-70"
+              className="hidden sm:inline-flex relative p-1.5 transition-colors hover:text-[#B8893D]"
             >
               <Heart className="h-[18px] w-[18px] stroke-[1.5]" />
               {wishlist.length > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B08D57] px-1 text-[9px] font-medium text-[#FFFFFF]">
+                <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B8893D] px-1 text-[9px] font-medium text-[#FFFFFF]">
                   {wishlist.length}
                 </span>
               )}
@@ -122,7 +123,7 @@ export function Navbar() {
             <Link
               href="/account"
               aria-label="Account"
-              className="hidden sm:inline-flex p-1.5 transition-opacity hover:opacity-70"
+              className="hidden sm:inline-flex p-1.5 transition-colors hover:text-[#B8893D]"
             >
               <User className="h-[18px] w-[18px] stroke-[1.5]" />
             </Link>
@@ -133,7 +134,7 @@ export function Navbar() {
               onClick={openCart}
               aria-label={`Shopping bag (${cartCount} items)`}
               data-cursor="BAG"
-              className="relative p-1.5 transition-opacity hover:opacity-70"
+              className="relative p-1.5 transition-colors hover:text-[#B8893D]"
             >
               <ShoppingBag className="h-[18px] w-[18px] stroke-[1.5]" />
               <AnimatePresence mode="popLayout">
@@ -144,7 +145,7 @@ export function Navbar() {
                     animate={{ scale: 1, opacity: 1 }}
                     exit={{ scale: 0.5, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 450, damping: 20 }}
-                    className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B08D57] px-1 text-[9px] font-semibold text-[#FFFFFF]"
+                    className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#B8893D] px-1 text-[9px] font-semibold text-[#FFFFFF]"
                   >
                     {cartCount}
                   </motion.span>
@@ -156,7 +157,7 @@ export function Navbar() {
               type="button"
               onClick={openMobileMenu}
               aria-label="Open menu"
-              className="lg:hidden p-1.5 transition-opacity hover:opacity-70"
+              className="lg:hidden p-1.5 transition-colors hover:text-[#B8893D]"
             >
               <Menu className="h-5 w-5 stroke-[1.5]" />
             </button>
@@ -193,7 +194,7 @@ export function Navbar() {
             }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="object-cover border border-[#B08D57] shadow-lg"
+            className="object-cover border border-[#B8893D] shadow-lg"
           />
         ))}
       </AnimatePresence>

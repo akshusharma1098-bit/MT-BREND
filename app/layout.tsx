@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { StoreProvider } from "@/lib/store";
+import { AnnouncementBar } from "@/components/AnnouncementBar";
 import { Navbar } from "@/components/Navbar";
 import { MobileMenu } from "@/components/MobileMenu";
 import { CartDrawer } from "@/components/CartDrawer";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | MT BREND",
   },
   description:
-    "Contemporary luxury fashion house offering architectural tailoring, modern womenswear, menswear, Italian leather footwear, and minimalist objects. Wear Your Identity.",
+    "Luxury editorial fashion house and 3D digital showroom offering architectural tailoring, womenswear, menswear, Italian leather footwear, and accessories.",
   keywords: [
     "MT BREND",
     "luxury fashion",
@@ -50,9 +51,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MT BREND | Wear Your Identity",
     description:
-      "Contemporary fashion for modern expression. Explore new arrivals, architectural tailoring, footwear, and objects.",
+      "Wear Your Identity. Explore the 2026 MT BREND digital showroom.",
     type: "website",
     siteName: "MT BREND",
+    images: ["/images/mt-brend-logo.jpg"],
+  },
+  icons: {
+    icon: "/images/mt-brend-logo.jpg",
+    apple: "/images/mt-brend-logo.jpg",
   },
 };
 
@@ -66,9 +72,10 @@ export default function RootLayout({
       lang="en"
       className={`${cormorant.variable} ${playfair.variable} ${inter.variable}`}
     >
-      <body className="min-h-screen bg-[#F7F4EE] text-[#111111] antialiased flex flex-col">
+      <body className="min-h-screen bg-[#F8F2E7] text-[#111111] antialiased flex flex-col">
         <StoreProvider>
           <CustomCursor />
+          <AnnouncementBar />
           <Navbar />
           <MobileMenu />
           <CartDrawer />

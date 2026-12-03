@@ -24,7 +24,7 @@ export function ShieldPaymentSvg({ className = "w-10 h-10" }: SvgProps) {
       />
       <path
         d="M24 32L29.5 37.5L41 25"
-        stroke="#B08D57"
+        stroke="#B8893D"
         strokeWidth="1.6"
         strokeLinecap="round"
         strokeLinejoin="round"

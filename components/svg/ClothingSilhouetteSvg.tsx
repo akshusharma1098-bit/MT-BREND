@@ -20,7 +20,7 @@ export function ClothingSilhouetteSvg({ className = "w-24 h-24", animate = true 
     >
       <path
         d="M60 14C60 10.6863 62.6863 8 66 8C69.3137 8 72 10.6863 72 14C72 16.5 70.3 18.4 67.5 19.3C63.5 20.5 60 22.8 60 27V31"
-        stroke="#B08D57"
+        stroke="#B8893D"
         strokeWidth="1.5"
         strokeLinecap="round"
       />
@@ -30,10 +30,10 @@ export function ClothingSilhouetteSvg({ className = "w-24 h-24", animate = true 
         strokeWidth="1.6"
         strokeLinejoin="round"
       />
-      <path d="M42 33L52 62L60 44L68 62L78 33" stroke="#B08D57" strokeWidth="1.4" />
+      <path d="M42 33L52 62L60 44L68 62L78 33" stroke="#B8893D" strokeWidth="1.4" />
       <line x1="60" y1="44" x2="60" y2="124" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      <circle cx="56" cy="76" r="1.8" fill="#B08D57" />
-      <circle cx="56" cy="92" r="1.8" fill="#B08D57" />
+      <circle cx="56" cy="76" r="1.8" fill="#B8893D" />
+      <circle cx="56" cy="92" r="1.8" fill="#B8893D" />
     </motion.svg>
   );
 }

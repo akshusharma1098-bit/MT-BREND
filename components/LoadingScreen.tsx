@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { BrandLogo } from "@/components/BrandLogo";
 
 interface LoadingScreenProps {
   onComplete?: () => void;
@@ -10,21 +11,28 @@ interface LoadingScreenProps {
 export function LoadingScreen({ onComplete }: LoadingScreenProps) {
   const [visible, setVisible] = useState(true);
   const [progress, setProgress] = useState(0);
+  const onCompleteRef = useRef(onComplete);
+
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const alreadyShown = sessionStorage.getItem("mtbrend_intro_seen");
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (alreadyShown || reduced) {
-      setProgress(100);
-      setVisible(false);
-      onComplete?.();
-      return;
+      const t = setTimeout(() => {
+        setProgress(100);
+        setVisible(false);
+        onCompleteRef.current?.();
+      }, 0);
+      return () => clearTimeout(t);
     }
 
     let current = 0;
     const interval = setInterval(() => {
-      current += Math.random() * 18 + 10;
+      current += Math.random() * 20 + 12;
       if (current >= 100) {
         current = 100;
         setProgress(100);
@@ -32,15 +40,15 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
         sessionStorage.setItem("mtbrend_intro_seen", "1");
         setTimeout(() => {
           setVisible(false);
-          onComplete?.();
-        }, 280);
+          onCompleteRef.current?.();
+        }, 260);
       } else {
         setProgress(Math.round(current));
       }
-    }, 95);
+    }, 90);
 
     return () => clearInterval(interval);
-  }, [onComplete]);
+  }, []);
 
   return (
     <AnimatePresence>
@@ -50,35 +58,33 @@ export function LoadingScreen({ onComplete }: LoadingScreenProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, y: "-4%" }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#111111] text-[#F7F4EE] px-6"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#111111] text-[#F8F2E7] px-6"
           aria-label="Loading MT BREND"
           role="status"
         >
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.55 }}
             className="flex flex-col items-center text-center"
           >
-            <span className="font-serif text-3xl sm:text-5xl tracking-[0.35em] font-light uppercase">
-              MT BREND
-            </span>
-            <span className="mt-3 text-[10px] tracking-[0.4em] uppercase text-[#B7AA98]">
+            <BrandLogo variant="light" size="xl" />
+            <span className="mt-4 text-[10px] tracking-[0.42em] uppercase text-[#D8B56A]">
               Wear Your Identity
             </span>
           </motion.div>
 
           <div className="mt-10 w-56 sm:w-72">
-            <div className="h-[1px] w-full bg-[#F7F4EE]/15 overflow-hidden">
+            <div className="h-[1px] w-full bg-[#F8F2E7]/15 overflow-hidden">
               <motion.div
-                className="h-full bg-[#B08D57]"
+                className="h-full bg-[#B8893D]"
                 initial={{ width: "0%" }}
                 animate={{ width: `${progress}%` }}
                 transition={{ duration: 0.15, ease: "easeOut" }}
               />
             </div>
-            <div className="mt-3 flex justify-between text-[10px] tracking-[0.25em] text-[#B7AA98] uppercase">
-              <span>Atelier</span>
+            <div className="mt-3 flex justify-between text-[10px] tracking-[0.25em] text-[#EFE4D0]/70 uppercase">
+              <span>2026 Showroom</span>
               <span>{progress}%</span>
             </div>
           </div>

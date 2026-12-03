@@ -1,61 +1,38 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-obsidian: #0C0420;
-  --color-ivory: #FAF4F7;
-  --color-taupe: #9F6496;
-  --color-charcoal: #5D3C64;
-  --color-bronze: #7B466A;
-  --color-pure-white: #F3E5ED;
+  --color-obsidian: #111111;
+  --color-ivory: #F8F2E7;
+  --color-cream: #EFE4D0;
+  --color-gold: #B8893D;
+  --color-gold-light: #D8B56A;
+  --color-bronze: #8D642C;
+  --color-charcoal: #25221E;
 
   --font-serif: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
   --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* ==========================================================================
-   MT BREND — COMPLETE MAUVE PURPLE EDITORIAL PALETTE
-   Deep Eggplant #0C0420 · Dusky Plum #5D3C64 · Vintage Purple #7B466A
-   Soft Lavender #9F6496 · Dusty Rose #D391B0 · Mauve Blush #BA6E8F
-   ========================================================================== */
-
 :root {
-  --c-eggplant: #0C0420;
-  --c-plum: #5D3C64;
-  --c-vintage: #7B466A;
-  --c-lavender: #9F6496;
-  --c-rose: #D391B0;
-  --c-mauve: #BA6E8F;
-
-  --c-rose-tint: #FAF4F7;
-  --c-rose-soft: #F3E5ED;
-  --c-rose-card: #FDF9FB;
-
-  --text-dark: #0C0420;
-  --text-dark-plum: #5D3C64;
-  --text-muted-mauve: #7B466A;
-  --text-light: #FAF4F7;
-
-  --border-mauve: rgba(123, 70, 106, 0.2);
-  --border-plum-strong: rgba(93, 60, 100, 0.42);
-  --border-rose-light: rgba(211, 145, 176, 0.24);
-
-  --shadow-plum: 0 16px 40px rgba(12, 4, 32, 0.08);
-  --shadow-plum-hover: 0 22px 48px rgba(93, 60, 100, 0.16);
+  --mt-black: #111111;
+  --mt-ivory: #F8F2E7;
+  --mt-cream: #EFE4D0;
+  --mt-gold: #B8893D;
+  --mt-gold-light: #D8B56A;
+  --mt-bronze: #8D642C;
+  --mt-charcoal: #25221E;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--c-rose-tint);
-  color: var(--text-dark);
+  background-color: var(--mt-ivory);
+  color: var(--mt-black);
 }
 
 body {
-  background:
-    radial-gradient(circle at 14% 16%, rgba(211, 145, 176, 0.24) 0%, transparent 44%),
-    radial-gradient(circle at 86% 48%, rgba(159, 100, 150, 0.18) 0%, transparent 48%),
-    linear-gradient(180deg, #FAF4F7 0%, #F5EAF0 55%, #F0DFEA 100%);
-  color: var(--text-dark);
+  background-color: var(--mt-ivory);
+  color: var(--mt-black);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -63,27 +40,26 @@ body {
 }
 
 ::selection {
-  background-color: #5D3C64;
-  color: #FAF4F7;
+  background-color: var(--mt-black);
+  color: var(--mt-ivory);
 }
 
-/* Mauve Scrollbar */
+/* Luxury Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #F3E5ED;
+  background: var(--mt-ivory);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #9F6496;
-  border-radius: 9999px;
+  background: var(--mt-cream);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #5D3C64;
+  background: var(--mt-gold);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -94,6 +70,7 @@ body {
   scrollbar-width: none;
 }
 
+/* Custom cursor hiding on fine pointer devices */
 @media (hover: hover) and (pointer: fine) {
   .custom-cursor-active,
   .custom-cursor-active * {
@@ -102,7 +79,7 @@ body {
 }
 
 :focus-visible {
-  outline: 1.5px solid #7B466A;
+  outline: 1.5px solid var(--mt-gold);
   outline-offset: 3px;
 }
 
@@ -111,494 +88,20 @@ body {
   text-orientation: mixed;
 }
 
-/* ==========================================================================
-   LIGHT EDITORIAL SURFACES (Dusty Rose Tint / Soft Lavender / Mauve Blush)
-   ========================================================================== */
-
-.bg-\[\#F7F4EE\] {
-  background-color: var(--c-rose-tint);
-}
-
-.bg-\[\#F7F4EE\]\/98 {
-  background-color: rgba(250, 244, 247, 0.98);
-}
-
-.bg-\[\#F7F4EE\]\/95 {
-  background-color: rgba(250, 244, 247, 0.95);
-}
-
-.bg-\[\#F7F4EE\]\/92 {
-  background-color: rgba(250, 244, 247, 0.9);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-}
-
-.bg-\[\#F7F4EE\]\/90 {
-  background-color: rgba(250, 244, 247, 0.9);
-}
-
-.bg-\[\#F7F4EE\]\/70 {
-  background-color: rgba(243, 229, 237, 0.78);
-}
-
-.bg-\[\#F7F4EE\]\/55,
-.bg-\[\#F7F4EE\]\/45 {
-  background-color: rgba(243, 229, 237, 0.62);
-}
-
-.bg-\[\#F7F4EE\]\/15 {
-  background-color: rgba(211, 145, 176, 0.22);
-}
-
-/* Cards & Panels */
-.bg-\[\#FFFFFF\] {
-  background: linear-gradient(180deg, #FDF9FB 0%, #F5E9F0 100%);
-  box-shadow: var(--shadow-plum);
-}
-
-.bg-\[\#FFFFFF\]\/80,
-.bg-\[\#FFFFFF\]\/75,
-.bg-\[\#FFFFFF\]\/70,
-.bg-\[\#FFFFFF\]\/65,
-.bg-\[\#FFFFFF\]\/60 {
-  background: linear-gradient(180deg, rgba(253, 249, 251, 0.9) 0%, rgba(243, 229, 237, 0.8) 100%);
-}
-
-/* Image Plinths & Fallback Gradients */
-.bg-\[\#EAE3D5\],
-.from-\[\#EAE3D5\] {
-  background: linear-gradient(145deg, #F1DFE8 0%, #D391B0 100%);
-}
-
-/* ==========================================================================
-   DARK EDITORIAL SURFACES & BACKDROPS (Deep Eggplant / Dusky Plum)
-   ========================================================================== */
-
-.bg-\[\#111111\] {
-  background-color: var(--c-eggplant);
-}
-
-.bg-\[\#111111\]\/92 {
-  background-color: rgba(12, 4, 32, 0.92);
-}
-
-.bg-\[\#111111\]\/85 {
-  background-color: rgba(12, 4, 32, 0.85);
-}
-
-.bg-\[\#111111\]\/65 {
-  background-color: rgba(12, 4, 32, 0.65);
-}
-
-.bg-\[\#111111\]\/60 {
-  background-color: rgba(12, 4, 32, 0.6);
-}
-
-.bg-\[\#111111\]\/55 {
-  background-color: rgba(12, 4, 32, 0.55);
-}
-
-.bg-\[\#111111\]\/15 {
-  background-color: rgba(93, 60, 100, 0.16);
-}
-
-.bg-\[\#111111\]\/10 {
-  background-color: rgba(93, 60, 100, 0.12);
-}
-
-.bg-\[\#111111\]\/5,
-.hover\:bg-\[\#111111\]\/5:hover {
-  background-color: rgba(93, 60, 100, 0.08);
-}
-
-.bg-\[\#181715\] {
-  background-color: #1D0E33;
-}
-
-.bg-\[\#2A2927\] {
-  background: linear-gradient(155deg, #5D3C64 0%, #0C0420 100%);
-}
-
-.bg-\[\#2A2927\]\/50 {
-  background-color: rgba(93, 60, 100, 0.55);
-}
-
-.bg-\[\#B08D57\],
-.bg-\[\#9C7A46\] {
-  background-color: var(--c-vintage);
-  color: var(--c-rose-tint);
-}
-
-.bg-\[\#B08D57\]\/40 {
-  background-color: rgba(186, 110, 143, 0.45);
-}
-
-/* Scrim Gradient Stops (Deep Eggplant) */
-.from-\[\#111111\]\/45 {
-  --tw-gradient-from: rgba(12, 4, 32, 0.45);
-}
-.from-\[\#111111\]\/60 {
-  --tw-gradient-from: rgba(12, 4, 32, 0.62);
-}
-.from-\[\#111111\]\/90 {
-  --tw-gradient-from: rgba(12, 4, 32, 0.9);
-}
-.via-\[\#111111\]\/35 {
-  --tw-gradient-via: rgba(93, 60, 100, 0.35);
-}
-.via-\[\#111111\]\/65 {
-  --tw-gradient-via: rgba(12, 4, 32, 0.65);
-}
-.to-\[\#111111\]\/75 {
-  --tw-gradient-to: rgba(12, 4, 32, 0.78);
-}
-.to-\[\#111111\]\/80 {
-  --tw-gradient-to: rgba(12, 4, 32, 0.84);
-}
-
-/* Dark Atmospheric Hero, Editorial Feature & Footer */
-section[aria-label="MT BREND Hero"] {
-  background:
-    radial-gradient(circle at 62% 34%, rgba(159, 100, 150, 0.42) 0%, rgba(93, 60, 100, 0.72) 38%, #0C0420 84%);
-}
-
-section[aria-label="Editorial Feature"],
-section[aria-label="Promotional Statement"] {
-  background:
-    radial-gradient(circle at 24% 45%, rgba(186, 110, 143, 0.28) 0%, transparent 52%),
-    linear-gradient(160deg, #5D3C64 0%, #0C0420 100%);
-}
-
-footer#footer {
-  background: linear-gradient(180deg, #1E1032 0%, #0C0420 100%);
-  border-top: 1px solid rgba(211, 145, 176, 0.2);
-}
-
-/* ==========================================================================
-   TYPOGRAPHY, SVG FILLS/STROKES, ACCENTS & RINGS
-   ========================================================================== */
-
-.text-\[\#111111\],
-.text-\[\#111111\]\/85 {
-  color: var(--c-eggplant);
-}
-
-.text-\[\#111111\]\/70,
-.text-\[\#2A2927\] {
-  color: var(--c-plum);
-}
-
-.text-\[\#5C5852\],
-.text-\[\#B08D57\] {
-  color: var(--c-vintage);
-}
-
-.text-\[\#B7AA98\] {
-  color: var(--c-lavender);
-}
-
-.text-\[\#B7AA98\]\/80,
-.text-\[\#B7AA98\]\/70,
-.text-\[\#B7AA98\]\/60 {
-  color: rgba(211, 145, 176, 0.84);
-}
-
-.text-\[\#F7F4EE\],
-.text-\[\#F7F4EE\]\/90,
-.text-\[\#F7F4EE\]\/80,
-.text-\[\#FFFFFF\] {
-  color: var(--c-rose-tint);
-}
-
-/* Accents, Stars, Rings & Custom SVG Accents */
-.accent-\[\#111111\],
-.accent-\[\#B08D57\] {
-  accent-color: var(--c-plum);
-}
-
-.fill-\[\#B08D57\] {
-  fill: var(--c-mauve);
+/* 3D Depth Utilities */
+.perspective-1200 {
+  perspective: 1200px;
 }
 
-.ring-\[\#B08D57\] {
-  --tw-ring-color: var(--c-vintage);
+.preserve-3d {
+  transform-style: preserve-3d;
 }
 
-svg [stroke="#B08D57"],
-svg [stroke="#5D3B26"] {
-  stroke: var(--c-vintage);
+.backface-hidden {
+  backface-visibility: hidden;
 }
-
-svg [fill="#B08D57"] {
-  fill: var(--c-mauve);
-}
-
-svg [stroke="#111111"] {
-  stroke: var(--c-eggplant);
-}
-
-/* Luminous Dusty Rose highlights inside dark Deep Eggplant / Dusky Plum sections */
-section[aria-label="MT BREND Hero"] .text-\[\#B08D57\],
-section[aria-label="Editorial Feature"] .text-\[\#B08D57\],
-section[aria-label="Promotional Statement"] .text-\[\#B08D57\],
-footer#footer .text-\[\#B08D57\],
-div[aria-label="Mobile navigation menu"] .text-\[\#B08D57\],
-div[aria-label="Loading MT BREND"] .text-\[\#B08D57\],
-.bg-\[\#111111\] .text-\[\#B08D57\],
-.bg-\[\#2A2927\] .text-\[\#B08D57\] {
-  color: var(--c-rose);
-}
-
-.bg-\[\#111111\] svg [stroke="#B08D57"],
-.bg-\[\#2A2927\] svg [stroke="#B08D57"],
-footer#footer svg [stroke="#B08D57"] {
-  stroke: var(--c-rose);
-}
-
-/* Navbar */
-header.fixed.bg-transparent {
-  background: linear-gradient(180deg, rgba(12, 4, 32, 0.72) 0%, transparent 100%);
-  color: var(--c-rose-tint);
-}
-
-header.fixed:not(.bg-transparent) {
-  background-color: rgba(250, 244, 247, 0.92);
-  border-bottom: 1px solid var(--border-mauve);
-  color: var(--c-eggplant);
-}
-
-header.fixed .bg-\[\#B08D57\] {
-  background-color: var(--c-vintage);
-  color: var(--c-rose-tint);
-}
-
-/* ==========================================================================
-   BORDERS & DIVIDERS
-   ========================================================================== */
-
-.border-\[\#111111\],
-.border-\[\#111111\]\/45,
-.border-\[\#111111\]\/40,
-.border-\[\#111111\]\/30,
-.border-\[\#111111\]\/25,
-.border-\[\#111111\]\/20,
-.border-\[\#2A2927\] {
-  border-color: var(--border-plum-strong);
-}
-
-.border-\[\#111111\]\/15,
-.border-\[\#111111\]\/12,
-.border-\[\#111111\]\/10,
-.divide-\[\#111111\]\/12 > :not(:last-child),
-.divide-\[\#111111\]\/10 > :not(:last-child) {
-  border-color: var(--border-mauve);
-}
-
-.border-\[\#F7F4EE\],
-.border-\[\#FFFFFF\] {
-  border-color: var(--c-rose-tint);
-}
-
-.border-\[\#F7F4EE\]\/70 {
-  border-color: rgba(250, 244, 247, 0.72);
-}
-
-.border-\[\#F7F4EE\]\/50 {
-  border-color: rgba(211, 145, 176, 0.55);
-}
-
-.border-\[\#F7F4EE\]\/30 {
-  border-color: rgba(211, 145, 176, 0.35);
-}
-
-.border-\[\#F7F4EE\]\/12,
-.border-\[\#F7F4EE\]\/10,
-.border-\[\#F7F4EE\]\/8 {
-  border-color: var(--border-rose-light);
-}
-
-.border-\[\#B08D57\],
-.border-\[\#B08D57\]\/50,
-.border-\[\#B08D57\]\/40,
-.border-\[\#9C7A46\] {
-  border-color: var(--c-mauve);
-}
-
-/* ==========================================================================
-   BUTTONS, CARDS & INTERACTIVE STATES
-   ========================================================================== */
-
-/* Primary Deep Eggplant Buttons */
-a.bg-\[\#111111\],
-button.bg-\[\#111111\] {
-  background-color: var(--c-eggplant);
-  color: var(--c-rose-tint);
-  border-color: var(--c-eggplant);
-  border-radius: 8px;
-}
-
-a.bg-\[\#111111\]:hover,
-button.bg-\[\#111111\]:hover,
-.hover\:bg-\[\#2A2927\]:hover,
-.hover\:bg-\[\#111111\]:hover {
-  background-color: var(--c-plum);
-  border-color: var(--c-plum);
-  color: var(--c-rose-tint);
-}
-
-/* Dusty Rose / Blush-Ivory Buttons on Dark Sections */
-a.bg-\[\#F7F4EE\],
-button.bg-\[\#F7F4EE\] {
-  background-color: var(--c-rose-tint);
-  color: var(--c-eggplant);
-  border-color: var(--c-rose-tint);
-  border-radius: 8px;
-}
-
-a.bg-\[\#F7F4EE\]:hover,
-button.bg-\[\#F7F4EE\]:hover,
-.hover\:bg-\[\#F7F4EE\]:hover,
-.hover\:bg-\[\#FFFFFF\]:hover {
-  background-color: var(--c-rose);
-  border-color: var(--c-rose);
-  color: var(--c-eggplant);
-}
-
-/* Vintage Purple / Mauve Blush Secondary Buttons */
-button.bg-\[\#B08D57\],
-a.bg-\[\#B08D57\] {
-  background-color: var(--c-vintage);
-  color: var(--c-rose-tint);
-  border-color: var(--c-vintage);
-  border-radius: 8px;
-}
-
-button.bg-\[\#B08D57\]:hover,
-a.bg-\[\#B08D57\]:hover,
-.hover\:bg-\[\#9C7A46\]:hover,
-.hover\:bg-\[\#B08D57\]:hover {
-  background-color: var(--c-mauve);
-  border-color: var(--c-mauve);
-  color: var(--c-rose-tint);
-}
-
-a.border.bg-transparent,
-button.border.bg-transparent {
-  border-radius: 8px;
-}
-
-/* Editorial Cards */
-article > div:first-child,
-a[data-cursor="EXPLORE"].border,
-a[data-cursor="VIEW"].border,
-section[aria-label="MT BREND Brand Commitments"] .group,
-section[aria-label="Featured Categories"] .border,
-div[role="dialog"]:not(.inset-0) {
-  border-radius: 14px;
-  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
-}
-
-section[aria-label="MT BREND Brand Commitments"] .group:hover {
-  border-color: var(--c-lavender);
-  box-shadow: var(--shadow-plum-hover);
-  transform: translateY(-3px);
-}
-
-/* Quick View & Wishlist Overlay Controls */
-article button[data-cursor="QUICK"] {
-  background-color: rgba(12, 4, 32, 0.9);
-  color: var(--c-rose-tint);
-  border-radius: 8px;
-}
-
-article button[data-cursor="QUICK"]:hover {
-  background-color: var(--c-plum);
-}
-
-article button[aria-label*="wishlist"] {
-  background-color: rgba(250, 244, 247, 0.92);
-  color: var(--c-eggplant);
-  border-color: var(--border-mauve);
-}
-
-/* Badges */
-article .pointer-events-none span.bg-\[\#111111\] {
-  background-color: var(--c-eggplant);
-  color: var(--c-rose-tint);
-  border-radius: 6px;
-}
-
-article .pointer-events-none span.bg-\[\#B08D57\] {
-  background-color: var(--c-mauve);
-  color: var(--c-rose-tint);
-  border-radius: 6px;
-}
-
-/* Form Inputs & Selects */
-input[type="text"],
-input[type="email"],
-input[type="tel"],
-input[type="password"],
-select {
-  background-color: #FDF9FB;
-  color: var(--c-eggplant);
-  border-color: var(--border-mauve);
-  border-radius: 8px;
-}
-
-footer input#newsletter-email {
-  background-color: transparent;
-  color: var(--c-rose-tint);
-  border-color: rgba(211, 145, 176, 0.38);
-  border-radius: 0;
-}
-
-footer input#newsletter-email::placeholder {
-  color: rgba(211, 145, 176, 0.72);
-}
-
-/* Preserve circular color swatches */
-button[aria-label*="Color"],
-button[aria-label*="Select color"],
-span[title].rounded-full {
-  border-radius: 9999px !important;
-}
-
-/* Hover accent & border transitions */
-.hover\:text-\[\#111111\]:hover {
-  color: var(--c-eggplant);
-}
-
-.hover\:text-\[\#F7F4EE\]:hover,
-.hover\:text-\[\#FFFFFF\]:hover {
-  color: var(--c-rose-tint);
-}
-
-.hover\:text-\[\#B08D57\]:hover,
-.group:hover .group-hover\:text-\[\#B08D57\] {
-  color: var(--c-lavender);
-}
-
-.hover\:border-\[\#111111\]:hover,
-.hover\:border-\[\#2A2927\]:hover {
-  border-color: var(--c-plum);
-}
-
-.hover\:border-\[\#B08D57\]:hover,
-.hover\:border-\[\#9C7A46\]:hover {
-  border-color: var(--c-mauve);
-}
-
-.bg-\[\#111111\] .hover\:text-\[\#B08D57\]:hover,
-.bg-\[\#111111\] .group:hover .group-hover\:text-\[\#B08D57\],
-footer#footer .hover\:text-\[\#B08D57\]:hover {
-  color: var(--c-rose);
-}
-
-/* ==========================================================================
-   REDUCED MOTION SUPPORT
-   ========================================================================== */
 
+/* Reduced motion support */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

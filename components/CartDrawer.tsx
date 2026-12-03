@@ -43,7 +43,7 @@ export function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-0 top-0 bottom-0 z-[75] flex w-full max-w-md flex-col bg-[#F7F4EE] text-[#111111] shadow-2xl border-l border-[#111111]/10"
+            className="fixed right-0 top-0 bottom-0 z-[75] flex w-full max-w-md flex-col bg-[#F8F2E7] text-[#111111] shadow-2xl border-l border-[#111111]/10"
             role="dialog"
             aria-modal="true"
             aria-label="Shopping Bag"
@@ -54,7 +54,7 @@ export function CartDrawer() {
                 <h2 className="font-serif text-xl tracking-[0.14em] uppercase font-light">
                   YOUR BAG
                 </h2>
-                <p className="text-[11px] tracking-[0.2em] uppercase text-[#5C5852]">
+                <p className="text-[11px] tracking-[0.2em] uppercase text-[#25221E]">
                   {cartCount} {cartCount === 1 ? "PIECE" : "PIECES"}
                 </p>
               </div>
@@ -62,7 +62,7 @@ export function CartDrawer() {
                 type="button"
                 onClick={closeCart}
                 aria-label="Close bag"
-                className="p-2 text-[#111111] hover:text-[#B08D57] transition-colors"
+                className="p-2 text-[#111111] hover:text-[#B8893D] transition-colors"
               >
                 <X className="h-5 w-5 stroke-[1.5]" />
               </button>
@@ -70,23 +70,23 @@ export function CartDrawer() {
 
             {/* Free Shipping Progress */}
             <div className="border-b border-[#111111]/10 bg-[#FFFFFF]/60 px-6 py-3.5">
-              <p className="text-[11px] tracking-[0.16em] uppercase text-[#2A2927]">
+              <p className="text-[11px] tracking-[0.16em] uppercase text-[#25221E]">
                 {amountToFreeShipping > 0 ? (
                   <>
                     <span className="font-semibold text-[#111111]">
                       {formatINR(amountToFreeShipping)}
                     </span>{" "}
-                    away from <span className="text-[#B08D57] font-medium">FREE SHIPPING</span>
+                    away from <span className="text-[#B8893D] font-medium">FREE SHIPPING</span>
                   </>
                 ) : (
-                  <span className="text-[#B08D57] font-medium">
+                  <span className="text-[#B8893D] font-medium">
                     COMPLIMENTARY EXPRESS SHIPPING UNLOCKED
                   </span>
                 )}
               </p>
               <div className="mt-2 h-[2px] w-full bg-[#111111]/10 overflow-hidden">
                 <motion.div
-                  className="h-full bg-[#B08D57]"
+                  className="h-full bg-[#B8893D]"
                   initial={{ width: 0 }}
                   animate={{ width: `${freeShippingProgress}%` }}
                   transition={{ duration: 0.45, ease: "easeOut" }}
@@ -102,7 +102,7 @@ export function CartDrawer() {
                   <p className="font-serif text-2xl tracking-[0.1em] font-light uppercase">
                     Your bag is empty
                   </p>
-                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#5C5852]">
+                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-[#25221E]">
                     Explore our current editorial silhouettes and curated wardrobe pieces.
                   </p>
                   <div className="mt-8">
@@ -127,7 +127,7 @@ export function CartDrawer() {
                         <Link
                           href={`/product/${item.productId}`}
                           onClick={closeCart}
-                          className="h-28 w-22 shrink-0 overflow-hidden bg-[#EAE3D5] border border-[#111111]/10"
+                          className="h-28 w-22 shrink-0 overflow-hidden bg-[#EFE4D0] border border-[#111111]/10"
                         >
                           <EditorialImage src={item.image} alt={item.name} />
                         </Link>
@@ -138,7 +138,7 @@ export function CartDrawer() {
                               <Link
                                 href={`/product/${item.productId}`}
                                 onClick={closeCart}
-                                className="font-serif text-base leading-snug hover:text-[#B08D57] transition-colors"
+                                className="font-serif text-base leading-snug hover:text-[#B8893D] transition-colors"
                               >
                                 {item.name}
                               </Link>
@@ -148,12 +148,12 @@ export function CartDrawer() {
                                   removeFromCart(item.productId, item.color, item.size)
                                 }
                                 aria-label={`Remove ${item.name}`}
-                                className="p-1 text-[#5C5852] hover:text-[#111111] transition-colors"
+                                className="p-1 text-[#25221E] hover:text-[#111111] transition-colors"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>
                             </div>
-                            <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#5C5852]">
+                            <p className="mt-1 text-[11px] tracking-[0.14em] uppercase text-[#25221E]">
                               {item.color} · Size {item.size}
                             </p>
                           </div>
@@ -198,21 +198,21 @@ export function CartDrawer() {
             {cart.length > 0 && (
               <div className="border-t border-[#111111]/12 bg-[#FFFFFF]/70 px-6 py-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs tracking-[0.22em] uppercase text-[#5C5852]">
+                  <span className="text-xs tracking-[0.22em] uppercase text-[#25221E]">
                     Subtotal
                   </span>
                   <span className="font-serif text-xl tracking-[0.06em]">
                     {formatINR(cartSubtotal)}
                   </span>
                 </div>
-                <p className="text-[11px] text-[#5C5852]">
+                <p className="text-[11px] text-[#25221E]">
                   Taxes included. Complimentary gift packaging available at checkout.
                 </p>
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <Link
                     href="/cart"
                     onClick={closeCart}
-                    className="flex items-center justify-center border border-[#111111] py-3.5 text-[11px] tracking-[0.2em] uppercase hover:bg-[#111111] hover:text-[#F7F4EE] transition-colors"
+                    className="flex items-center justify-center border border-[#111111] py-3.5 text-[11px] tracking-[0.2em] uppercase hover:bg-[#111111] hover:text-[#F8F2E7] transition-colors"
                   >
                     VIEW BAG
                   </Link>
@@ -220,7 +220,7 @@ export function CartDrawer() {
                     href="/checkout"
                     onClick={closeCart}
                     data-cursor="CHECKOUT"
-                    className="flex items-center justify-center bg-[#111111] py-3.5 text-[11px] tracking-[0.2em] uppercase text-[#F7F4EE] hover:bg-[#B08D57] transition-colors"
+                    className="flex items-center justify-center bg-[#111111] py-3.5 text-[11px] tracking-[0.2em] uppercase text-[#F8F2E7] hover:bg-[#B8893D] transition-colors"
                   >
                     CHECKOUT
                   </Link>

@@ -22,7 +22,7 @@ export function EditorialImage({
     return (
       <div
         className={cn(
-          "flex h-full w-full items-center justify-center bg-gradient-to-br from-[#EAE3D5] via-[#DFD6C5] to-[#CFC3AD] p-6 text-center",
+          "flex h-full w-full items-center justify-center bg-gradient-to-br from-[#EFE4D0] via-[#DFD6C5] to-[#CFC3AD] p-6 text-center",
           className
         )}
         role="img"
@@ -32,7 +32,7 @@ export function EditorialImage({
           <p className="font-serif text-sm tracking-[0.28em] uppercase text-[#111111]">
             MT BREND
           </p>
-          <p className="mt-1 text-[10px] tracking-[0.2em] uppercase text-[#5C5852]">
+          <p className="mt-1 text-[10px] tracking-[0.2em] uppercase text-[#25221E]">
             {alt}
           </p>
         </div>

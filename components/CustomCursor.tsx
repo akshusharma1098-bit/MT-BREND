@@ -1,10 +1,23 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
 
+const subscribeNoop = () => () => {};
+
+function getCursorSnapshot(): boolean {
+  const isTouch =
+    window.matchMedia("(pointer: coarse)").matches ||
+    "ontouchstart" in window ||
+    navigator.maxTouchPoints > 0;
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  return !isTouch && !prefersReducedMotion;
+}
+
 export function CustomCursor() {
-  const [enabled, setEnabled] = useState(false);
+  const enabled = useSyncExternalStore(subscribeNoop, getCursorSnapshot, () => false);
   const [visible, setVisible] = useState(false);
   const [label, setLabel] = useState<string>("");
 
@@ -16,25 +29,14 @@ export function CustomCursor() {
   const smoothY = useSpring(cursorY, springConfig);
 
   useEffect(() => {
-    const isTouch =
-      window.matchMedia("(pointer: coarse)").matches ||
-      "ontouchstart" in window ||
-      navigator.maxTouchPoints > 0;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    if (!enabled) return;
 
-    if (isTouch || prefersReducedMotion) {
-      return;
-    }
-
-    setEnabled(true);
     document.documentElement.classList.add("custom-cursor-active");
 
     const onMove = (e: MouseEvent) => {
       cursorX.set(e.clientX);
       cursorY.set(e.clientY);
-      if (!visible) setVisible(true);
+      setVisible(true);
 
       const target = e.target as HTMLElement | null;
       const interactive = target?.closest<HTMLElement>("[data-cursor]");
@@ -59,7 +61,7 @@ export function CustomCursor() {
       document.removeEventListener("mouseleave", onLeave);
       document.removeEventListener("mouseenter", onEnter);
     };
-  }, [cursorX, cursorY, visible]);
+  }, [cursorX, cursorY, enabled]);
 
   if (!enabled || !visible) return null;
 
@@ -80,13 +82,13 @@ export function CustomCursor() {
         backgroundColor: isExpanded
           ? "rgba(17, 17, 17, 0.92)"
           : isDotActive
-          ? "rgba(176, 141, 87, 0.22)"
+          ? "rgba(184, 137, 61, 0.22)"
           : "rgba(17, 17, 17, 0.78)",
         border: isExpanded
-          ? "1px solid #B08D57"
+          ? "1px solid #B8893D"
           : isDotActive
-          ? "1px solid #B08D57"
-          : "1px solid rgba(247, 244, 238, 0.55)",
+          ? "1px solid #B8893D"
+          : "1px solid rgba(248, 242, 231, 0.55)",
       }}
       transition={{ duration: 0.2, ease: "easeOut" }}
     >
@@ -95,7 +97,7 @@ export function CustomCursor() {
           initial={{ opacity: 0, scale: 0.85 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0 }}
-          className="text-[9px] font-medium tracking-[0.24em] text-[#F7F4EE] uppercase"
+          className="text-[9px] font-medium tracking-[0.24em] text-[#F8F2E7] uppercase"
         >
           {label}
         </motion.span>

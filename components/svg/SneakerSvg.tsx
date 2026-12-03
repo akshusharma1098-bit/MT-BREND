@@ -22,8 +22,8 @@ export function SneakerSvg({ className = "w-10 h-10" }: SvgProps) {
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M8 44H56V48H8V44Z" stroke="#B08D57" strokeWidth="1.4" />
-      <path d="M27 23L31 27M31 26L35 30M35 29L39 33" stroke="#B08D57" strokeWidth="1.3" strokeLinecap="round" />
+      <path d="M8 44H56V48H8V44Z" stroke="#B8893D" strokeWidth="1.4" />
+      <path d="M27 23L31 27M31 26L35 30M35 29L39 33" stroke="#B8893D" strokeWidth="1.3" strokeLinecap="round" />
     </motion.svg>
   );
 }

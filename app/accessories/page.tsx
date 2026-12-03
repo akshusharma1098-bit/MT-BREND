@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function AccessoriesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F4EE]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F2E7]" />}>
       <ShopCatalog
         title="ACCESSORIES"
         subtitle="Details make the statement. Structured box-calf bags, minimalist Swiss-movement timepieces, and hand-carved acetate eyewear."
         eyebrow="COLLECTION 04 / OBJECTS"
         fixedCategory="Accessories"
-        bannerBg="bg-[#EAE3D5] text-[#111111]"
+        bannerBg="bg-[#EFE4D0] text-[#111111]"
       />
     </Suspense>
   );

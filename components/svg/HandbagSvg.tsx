@@ -27,8 +27,8 @@ export function HandbagSvg({ className = "w-10 h-10" }: SvgProps) {
         strokeWidth="1.4"
         strokeLinejoin="round"
       />
-      <path d="M11 33H53" stroke="#B08D57" strokeWidth="1.3" />
-      <rect x="28" y="30" width="8" height="6" stroke="#B08D57" strokeWidth="1.3" />
+      <path d="M11 33H53" stroke="#B8893D" strokeWidth="1.3" />
+      <rect x="28" y="30" width="8" height="6" stroke="#B8893D" strokeWidth="1.3" />
     </motion.svg>
   );
 }

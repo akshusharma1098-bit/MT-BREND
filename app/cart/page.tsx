@@ -24,18 +24,18 @@ export default function CartPage() {
   const total = cartSubtotal + shippingFee;
 
   return (
-    <div className="pt-24 sm:pt-28 pb-24 bg-[#F7F4EE] text-[#111111] min-h-[75vh]">
+    <div className="pt-28 sm:pt-32 pb-24 bg-[#F8F2E7] text-[#111111] min-h-[75vh]">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="border-b border-[#111111]/12 pb-8 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] tracking-[0.32em] uppercase text-[#B08D57]">
+            <p className="text-[11px] tracking-[0.32em] uppercase text-[#B8893D]">
               ATELIER SELECTION
             </p>
             <h1 className="mt-3 font-display text-4xl sm:text-5xl font-light uppercase">
               SHOPPING BAG
             </h1>
           </div>
-          <p className="text-xs tracking-[0.2em] uppercase text-[#5C5852]">
+          <p className="text-xs tracking-[0.2em] uppercase text-[#25221E]">
             {cartCount} {cartCount === 1 ? "ITEM" : "ITEMS"}
           </p>
         </div>
@@ -46,7 +46,7 @@ export default function CartPage() {
             <h2 className="font-serif text-3xl font-light uppercase">
               YOUR BAG IS CURRENTLY EMPTY
             </h2>
-            <p className="mt-3 max-w-md text-sm text-[#5C5852]">
+            <p className="mt-3 max-w-md text-sm text-[#25221E]">
               Explore our seasonal releases across womenswear, menswear, footwear, and objects.
             </p>
             <div className="mt-8">
@@ -66,7 +66,7 @@ export default function CartPage() {
                 >
                   <Link
                     href={`/product/${item.productId}`}
-                    className="h-36 w-28 shrink-0 overflow-hidden bg-[#EAE3D5] border border-[#111111]/10"
+                    className="h-36 w-28 shrink-0 overflow-hidden bg-[#EFE4D0] border border-[#111111]/10"
                   >
                     <EditorialImage src={item.image} alt={item.name} />
                   </Link>
@@ -74,16 +74,16 @@ export default function CartPage() {
                   <div className="flex flex-1 flex-col justify-between">
                     <div className="flex items-start justify-between gap-4">
                       <div>
-                        <p className="text-[10px] tracking-[0.22em] uppercase text-[#B08D57]">
+                        <p className="text-[10px] tracking-[0.22em] uppercase text-[#B8893D]">
                           {item.category}
                         </p>
                         <Link
                           href={`/product/${item.productId}`}
-                          className="mt-1 block font-serif text-xl hover:text-[#B08D57] transition-colors"
+                          className="mt-1 block font-serif text-xl hover:text-[#B8893D] transition-colors"
                         >
                           {item.name}
                         </Link>
-                        <p className="mt-1.5 text-xs tracking-[0.14em] uppercase text-[#5C5852]">
+                        <p className="mt-1.5 text-xs tracking-[0.14em] uppercase text-[#25221E]">
                           Color: {item.color} · Size: {item.size}
                         </p>
                       </div>
@@ -93,7 +93,7 @@ export default function CartPage() {
                           removeFromCart(item.productId, item.color, item.size)
                         }
                         aria-label={`Remove ${item.name}`}
-                        className="p-1.5 text-[#5C5852] hover:text-[#111111]"
+                        className="p-1.5 text-[#25221E] hover:text-[#111111]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -141,21 +141,21 @@ export default function CartPage() {
                 </h2>
 
                 <div>
-                  <p className="text-[11px] tracking-[0.16em] uppercase text-[#2A2927]">
+                  <p className="text-[11px] tracking-[0.16em] uppercase text-[#25221E]">
                     {amountToFreeShipping > 0 ? (
                       <>
                         {formatINR(amountToFreeShipping)} away from{" "}
-                        <span className="text-[#B08D57] font-medium">FREE SHIPPING</span>
+                        <span className="text-[#B8893D] font-medium">FREE SHIPPING</span>
                       </>
                     ) : (
-                      <span className="text-[#B08D57] font-medium">
+                      <span className="text-[#B8893D] font-medium">
                         COMPLIMENTARY SHIPPING UNLOCKED
                       </span>
                     )}
                   </p>
                   <div className="mt-2 h-[2px] w-full bg-[#111111]/10">
                     <motion.div
-                      className="h-full bg-[#B08D57]"
+                      className="h-full bg-[#B8893D]"
                       animate={{ width: `${freeShippingProgress}%` }}
                       transition={{ duration: 0.4 }}
                     />
@@ -164,11 +164,11 @@ export default function CartPage() {
 
                 <div className="space-y-3 text-sm border-t border-[#111111]/10 pt-4">
                   <div className="flex justify-between">
-                    <span className="text-[#5C5852]">Subtotal</span>
+                    <span className="text-[#25221E]">Subtotal</span>
                     <span>{formatINR(cartSubtotal)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#5C5852]">Express Courier</span>
+                    <span className="text-[#25221E]">Express Courier</span>
                     <span>{shippingFee === 0 ? "Complimentary" : formatINR(shippingFee)}</span>
                   </div>
                   <div className="flex justify-between border-t border-[#111111]/12 pt-4 text-base font-medium">

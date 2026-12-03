@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function WomenPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#F7F4EE]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#F8F2E7]" />}>
       <ShopCatalog
         title="WOMEN"
         subtitle="Modern silhouettes. Effortless confidence. Fluid satin dresses, oversized virgin wool tailoring, and European flax linen."
         eyebrow="COLLECTION 01 / WOMENSWEAR"
         fixedCategory="Women"
-        bannerBg="bg-[#EAE3D5] text-[#111111]"
+        bannerBg="bg-[#EFE4D0] text-[#111111]"
       />
     </Suspense>
   );

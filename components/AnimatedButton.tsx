@@ -43,17 +43,17 @@ export function AnimatedButton({
 
   const variantClasses = {
     primary:
-      "bg-[#111111] text-[#F7F4EE] border border-[#111111] hover:bg-[#2A2927] hover:border-[#2A2927]",
+      "bg-[#111111] text-[#F8F2E7] border border-[#111111] hover:bg-[#B8893D] hover:border-[#B8893D] hover:text-[#111111]",
     secondary:
-      "bg-[#B08D57] text-[#FFFFFF] border border-[#B08D57] hover:bg-[#9C7A46] hover:border-[#9C7A46]",
+      "bg-[#B8893D] text-[#111111] border border-[#B8893D] hover:bg-[#D8B56A] hover:border-[#D8B56A]",
     outline:
-      "bg-transparent text-[#111111] border border-[#111111]/40 hover:border-[#111111] hover:bg-[#111111] hover:text-[#F7F4EE]",
+      "bg-transparent text-[#111111] border border-[#111111]/40 hover:border-[#B8893D] hover:bg-[#111111] hover:text-[#F8F2E7]",
     ivory:
-      "bg-[#F7F4EE] text-[#111111] border border-[#F7F4EE] hover:bg-[#FFFFFF]",
+      "bg-[#F8F2E7] text-[#111111] border border-[#F8F2E7] hover:bg-[#D8B56A] hover:border-[#D8B56A]",
     ghost:
-      "bg-transparent text-[#F7F4EE] border border-[#F7F4EE]/50 hover:border-[#F7F4EE] hover:bg-[#F7F4EE] hover:text-[#111111]",
+      "bg-transparent text-[#F8F2E7] border border-[#F8F2E7]/45 hover:border-[#D8B56A] hover:bg-[#B8893D] hover:text-[#111111]",
     underline:
-      "bg-transparent text-[#111111] px-0 py-1.5 border-b border-[#111111]/25 hover:border-[#B08D57]",
+      "bg-transparent text-[#111111] px-0 py-1.5 border-b border-[#111111]/30 hover:border-[#B8893D] hover:text-[#8D642C]",
   }[variant];
 
   const innerContent = (
@@ -69,7 +69,7 @@ export function AnimatedButton({
       )}
       {variant !== "underline" && (
         <span
-          className="pointer-events-none absolute -bottom-1 left-0 h-[1px] w-0 bg-[#B08D57] transition-all duration-300 group-hover:w-full"
+          className="pointer-events-none absolute -bottom-1 left-0 h-[1px] w-0 bg-[#D8B56A] transition-all duration-300 group-hover:w-full"
           aria-hidden="true"
         />
       )}
@@ -77,7 +77,7 @@ export function AnimatedButton({
   );
 
   const sharedClasses = cn(
-    "group relative inline-flex items-center justify-center uppercase transition-colors duration-300 select-none overflow-hidden",
+    "group relative inline-flex items-center justify-center uppercase transition-all duration-300 select-none overflow-hidden hover:-translate-y-0.5",
     variant !== "underline" && sizeClasses,
     variantClasses,
     fullWidth && "w-full",
